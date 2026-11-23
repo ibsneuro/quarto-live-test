@@ -1,0 +1,111 @@
+---
+title: "Getting started with Python"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+pyodide:
+  packages:
+    - random
+---
+
+This interactive notebook will introduce you to a few basic programming concepts.
+It will also show you how we will be using notebooks throughout the course for coding activities.
+Watch the accompanying video for further instructions and a walk-through.
+
+## Coding as a way of thinking!
+
+The most important thing about learning to code is not the particular programming language that you will be learning.
+(In this case, you'll be learning Python -- and there's some good reasons for this, as outlined in video x.)
+Rather, it's learning to think in a particular way. 
+Coding (or programming) involves breaking down a problem into a series of steps and applying these in a particular order.
+Part of the challenge is telling the computer exactly what to do: computers don't understand language in the same way as humans do, so we need to get used to how to tell them what we want them to do.
+
+Consider the following example (adapted from @gruppetta2024): You and your partner (or friend) are about to head out for hike. They ask you: "Can you get our lunch ready, please." 
+You might then make and pack some sandwiches, for example, or other snacks for you both to eat on the way. 
+If, instead, they say, "Can you get the dog ready", it would mean something different, like getting the dog's lead.
+("Can you get the children ready", would mean something different again!)
+
+As humans, we can easily tell the difference between these three cases because we intepret language in the context in which it occurs.
+We also draw on our prior experience to come up with the most likely interpretation.
+This is why we know that getting lunch ready doesn't involve finding the dog's lead, blanket and treats!
+
+With a computer, it's different: you need to specify exactly what you mean.
+We'll explore this next.
+
+## Be specific about what you want the computer to do
+
+Consider the difference between the following two sentences:
+
+*Say thank you*
+
+*Say my name*
+
+If said to a person, you would expect them to respond by saying "thank you" in the first case.
+However, in the second case, you wouldn't expect them to say "My name", unless they were trying to be funny.
+If I, Ina, said the second sentence to someone, I would expect them to reply "Ina".
+
+To get a computer to say something, we can use `print()`.
+The following is thus like asking the computer to say "thank you".
+
+```{pyodide}
+#| autorun: true
+print("Thank you")
+
+```
+
+::: {.callout-note}
+## Functions in Python
+`print()` is a *function*, which means that it is a command that we're telling the computer to execute.
+Functions are like verbs in natural language (e.g. *eat*, *run*, *sleep*).
+Function names (like *print*) are followed by parentheses; these tell the computer to actually run the command right now.
+
+Inside the parentheses, we can provide additional information to the function.
+In the case of print, for example, we tell it what to print.
+:::
+
+Notice how the text that we want to print is enclosed in quotation marks.
+We need these whenever we're passing a string of characters along to the computer.
+
+Now, how would we get the computer to say my name?
+
+As you might have suspected, the following doesn't produce the desired result:
+
+```{pyodide}
+#| autorun: true
+print("my name")
+
+```
+
+Rather, we need to tell the computer what my name is first:
+
+```{pyodide}
+#| autorun: true
+my_name = "Ina"
+
+print(my_name)
+
+```
+
+::: {.callout-note}
+## Assigning data to variables
+
+Here, we have stored my name ("Ina") under the label `my_name`.
+The technical term for `my_name` is a *variable* and we can use it to store data.
+You can think of the `=` sign here as doing the following [@gruppetta2024]: create a container called `my_name` and store the value of my name (`"Ina"`) in that container.
+Because we've labelled the container, we can later retrieve what's in it by using the label.
+
+Note that the technical term for `=` in this context is *assignment operator*, because we're assigning data to a variable.
+:::
+
+## Let's make things a bit more interesting
+
+You might be wondering why the two steps for telling the computer to say my name are necessary.
+After all, I could have just told it to `print("Ina")`.
+But what if we wanted to use `print()` to display a welcome message to a user, whose name we don't know in advance?
+
+`input()`
+
+
+## Data types

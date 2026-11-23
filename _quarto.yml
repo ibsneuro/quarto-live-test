@@ -14,6 +14,8 @@ website:
         text: Python Embed Demo
       - href: lessons/r-lesson.qmd
         text: R Embed Demo
+      - href: lessons/getting_started_test.qmd
+        text: Getting started
 
 format:
   live-html:
