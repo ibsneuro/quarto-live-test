@@ -10,9 +10,14 @@ pyodide:
     - random
 ---
 
+**NOTE: Work in progress to test functionality!**
+
 This interactive notebook will introduce you to a few basic programming concepts.
 It will also show you how we will be using notebooks throughout the course for coding activities.
 Watch the accompanying video for further instructions and a walk-through.
+
+
+This is a placeholder video from another course to test embedding:
 
 ```{=html}
 
