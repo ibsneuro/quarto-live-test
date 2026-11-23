@@ -14,6 +14,14 @@ This interactive notebook will introduce you to a few basic programming concepts
 It will also show you how we will be using notebooks throughout the course for coding activities.
 Watch the accompanying video for further instructions and a walk-through.
 
+```{=html}
+
+<div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%">
+	<iframe src="https://adelaide.au.panopto.com/Panopto/Pages/Embed.aspx?id=b0dc816e-b6a4-49b9-9b39-b49700106d42&autoplay=false&offerviewer=true&showtitle=true&showbrand=true&captions=false&interactivity=all" style="border: 1px solid #464646; position: absolute; top: 0; left: 0; width: 100%; height: 100%; box-sizing: border-box;" allowfullscreen allow="autoplay" aria-label="Panopto Embedded Video Player" aria-description="FCNS_week1A_2026"></iframe>
+</div>
+
+```
+
 ## Coding as a way of thinking!
 
 The most important thing about learning to code is not the particular programming language that you will be learning.
