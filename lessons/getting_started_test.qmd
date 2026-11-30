@@ -139,7 +139,7 @@ Note how we've inserted some punctuation using the same logic of `+` to join str
 
 **Exercise**: Define `age` and `name` to create a custom birthday greeting below. Also fix the punctuation so that the birthday message looks good.
 
-```{webr}
+```{pyodide}
 #| exercise: ex_1
 age = ______
 name = ______
@@ -148,3 +148,13 @@ print("Happy Birthday" + name + "!" + "You're" + age + "today!")
 ```
 
 ## Data types
+
+Variables in Python can be of different types.
+So far, we've seen character strings (or "strings", abbreviated as `str` in Python).
+
+There are also different numeric data types, namely integers (whole numbers; `int`) and floats (numbers with a decimal point; `float`). 
+
+
+```{pyodide}
+
+```
