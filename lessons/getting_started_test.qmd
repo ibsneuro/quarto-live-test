@@ -144,6 +144,7 @@ Note how we've inserted some punctuation using the same logic of `+` to join str
 age = ______
 name = ______
 print("Happy Birthday" + name + "!" + "You're" + age + "today!")
+```
 
 ::: { .hint exercise="ex_1"}
 ::: { .callout-note collapse="false"}
@@ -158,7 +159,7 @@ print("I'm " + my_age + " years old")
 ```
 :::
 :::
-```
+
 
 ## Data types
 
