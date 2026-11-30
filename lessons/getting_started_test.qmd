@@ -118,7 +118,33 @@ You might be wondering why the two steps for telling the computer to say my name
 After all, I could have just told it to `print("Ina")`.
 But what if we wanted to use `print()` to display a welcome message to a user, whose name we don't know in advance?
 
-`input()`
+```{pyodide}
+user_name = input("What is your name?")
+print("Hello, " + user_name)
+```
 
+Note how we can use the `+` sign to paste together two strings.
+This is very useful in a number of scenarios, as we shall see later.
+
+For examples, it provides a potential way of customising our greeting:
+
+```{pyodide}
+user_name = input("What is your name?")
+greeting = input("How do you like to be greeted?")
+print(greeting + ", " + user_name + "!")
+
+```
+
+Note how we've inserted some punctuation using the same logic of `+` to join strings.
+
+**Exercise**: Define `age` and `name` to create a custom birthday greeting below. Also fix the punctuation so that the birthday message looks good.
+
+```{webr}
+#| exercise: ex_1
+age = ______
+name = ______
+print("Happy Birthday" + name + "!" + "You're" + age + "today!")
+
+```
 
 ## Data types
