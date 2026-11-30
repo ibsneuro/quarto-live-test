@@ -145,6 +145,19 @@ age = ______
 name = ______
 print("Happy Birthday" + name + "!" + "You're" + age + "today!")
 
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint
+
+Anything that you print needs to be a string, so enclosed in quotes.
+This is even the case for numbers:
+
+```python
+my_age = "35"
+print("I'm " + my_age + " years old")
+```
+:::
+:::
 ```
 
 ## Data types
@@ -153,8 +166,3 @@ Variables in Python can be of different types.
 So far, we've seen character strings (or "strings", abbreviated as `str` in Python).
 
 There are also different numeric data types, namely integers (whole numbers; `int`) and floats (numbers with a decimal point; `float`). 
-
-
-```{pyodide}
-
-```
