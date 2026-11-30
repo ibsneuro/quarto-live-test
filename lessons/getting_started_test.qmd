@@ -118,19 +118,40 @@ You might be wondering why the two steps for telling the computer to say my name
 After all, I could have just told it to `print("Ina")`.
 But what if we wanted to use `print()` to display a welcome message to a user, whose name we don't know in advance?
 
+Type your name into the box below.
+Whatever you type is stored in the variable `user_name`, which the Python code can then use.
+
+```{ojs}
+//| echo: false
+viewof user_name = Inputs.text({label: "What is your name?", placeholder: "Type your name"})
+```
+
 ```{pyodide}
-user_name = input("What is your name?")
+#| input:
+#|   - user_name
 print("Hello, " + user_name)
 ```
+
+::: {.callout-note}
+## Getting input from a user
+In a regular Python session, you would ask the user for their name with `user_name = input("What is your name?")`.
+`input()` doesn't work inside this web page, so the text box above takes its place: it stores what you type in `user_name`, just as `input()` would.
+:::
 
 Note how we can use the `+` sign to paste together two strings.
 This is very useful in a number of scenarios, as we shall see later.
 
 For examples, it provides a potential way of customising our greeting:
 
+```{ojs}
+//| echo: false
+viewof greeting = Inputs.text({label: "How do you like to be greeted?", placeholder: "e.g. G'day"})
+```
+
 ```{pyodide}
-user_name = input("What is your name?")
-greeting = input("How do you like to be greeted?")
+#| input:
+#|   - user_name
+#|   - greeting
 print(greeting + ", " + user_name + "!")
 
 ```
