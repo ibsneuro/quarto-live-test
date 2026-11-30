@@ -137,7 +137,7 @@ print(greeting + ", " + user_name + "!")
 
 Note how we've inserted some punctuation using the same logic of `+` to join strings.
 
-**Exercise**: Define `age` and `name` to create a custom birthday greeting below. Also fix the punctuation so that the birthday message looks good.
+**Exercise**: Define `age` and `name` to create a custom birthday greeting below. Also fix the formatting and punctuation so that the birthday message looks good.
 
 ```{pyodide}
 #| exercise: ex_1
@@ -166,4 +166,97 @@ print("I'm " + my_age + " years old")
 Variables in Python can be of different types.
 So far, we've seen character strings (or "strings", abbreviated as `str` in Python).
 
-There are also different numeric data types, namely integers (whole numbers; `int`) and floats (numbers with a decimal point; `float`). 
+There are also different numeric data types, namely integers (whole numbers; `int`) and floats (numbers with a decimal point; `float`).
+For example, I might have come third in a race.
+In this case, I might want to store my result as an integer under `my_race_result`.
+By contrast, my height in metres requires a decimal point, as in `my_height_m`. 
+
+```{pyodide}
+my_race_result = 3
+my_height_m = 1.73
+
+```
+
+The type of variable determines what you can do with it.
+We can perform arithmetic on numeric variables.
+Let's say, the timing for another competitor in my half marathon (or 5k race) originally failed but it's now clear that they were faster than me.
+I could then update my result as follows:
+
+```{pyodide}
+my_race_result + 1
+```
+
+Or save the updated result in a new variable:
+
+```{pyodide}
+my_updated_result = my_race_result + 1
+```
+
+Likewise, I could convert my height to cm (note that the `*` operator performs multiplication in Python):
+
+```{pyodide}
+my_height_m * 100
+```
+
+What would happen if we tried to do the same thing with a string?
+Give it a try by filling in your name below!
+
+```{pyodide}
+#| exercise: ex_2
+your_name = ______
+your_name * 100
+```
+
+
+
+::: {.callout-important}
+
+**This clears up why we needed to code `age` as a string – with quotes – in our first exercise above: for concatenating the number as part of a string, it needs to be a string. For computing something arithmetically, it needs to be a number!**
+
+Note also we can add a comment in the code by beginning a line with the hash, `#`, symbol:
+
+```{pyodide}
+my_dogs_age = 2
+
+# In human years (x7 rule is outdated but used here for simplicity)
+my_dogs_age * 7
+
+```
+
+If we encode the same information as a string, the computer doesn't interpret its contents and doesn't apply an arithmetic rule.
+Rather, it uses the rule for multiplying strings, which is to repeat them:
+
+```{pyodide}
+my_dogs_age = "2"
+
+# In human years (x7 rule is outdated but used here for simplicity)
+# Works differently if the age is a string
+my_dogs_age * 7
+
+```
+
+:::
+
+To determine the type of a Python variable, use `type()`:
+
+```{pyodide}
+type(my_name)
+```
+
+**Your turn**: try defining a variable as a string, integer and float and check its type!
+
+```{pyodide}
+#| exercise: ex_3
+my_var = ______
+type(my_var)
+```
+
+Finally, another common data type is a Boolean, meaning a value of true or false (in Python: `True` or `False`).
+I could use this to encode whether I won my 5k race, for example:
+
+```{pyodide}
+won_race = False
+```
+
+We will use the Boolean data type later to make the behaviour of our programs more flexible.
+They allow us to construct `if-then-else` type scenarios, for example.
