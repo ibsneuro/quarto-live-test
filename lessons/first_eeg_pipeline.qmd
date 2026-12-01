@@ -1,0 +1,55 @@
+---
+title: "ERP essentials: the basic pipeline"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+pyodide:
+  packages:
+    - random
+---
+
+```{pyodide}
+#| edit: false
+#| echo: false
+from pathlib import Path 
+
+from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
+
+DATA_PATH = Path("data")
+raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+```
+
+This notebook illustrates the basic steps involved in isolating event-related potential (ERP) activity from raw EEG data.
+In the process, it will expose you to some more Python code.
+
+At this stage, don't worry too much about the details of the code!
+You will learn more about these later.
+Simply try to follow along with what each code chunk accomplishes.
+There will also be some small exercises to allow you to test out some parameters of the code.
+
+
+## Continuous data
+
+When we record EEG data during data collection, the dataset is continuous: it includes a series of voltage values for each electrode and timepoint.
+In MNE, this type of EEG data is called "Raw" (as in "raw", unprocessed data).
+We will see later that there are a few more nuances to consider here.
+We will start by looking at some raw data, drawing on one participant from the ERP-CORE Flanker dataset.
+This data has been preloaded for you and assigned to the variable `raw`.
+
+We've seen the `print()` function for printing out strings, but you can also use it to print out information about an object:
+
+```{pyodide}
+print(raw)
+```
+
+Next, we can plot the raw data to inspect them.
+Here, time is shown along the x-axis and indiviudal electrodes are shown along the y-axis.
+In other settings, this would open up as an interactive window for you to scroll through, but here we can only see a static image.
+Nevertheless, the plot should give you some idea of what raw data look like: a continuous change of voltage values per electrode over time.
+Also: it looks pretty messy!
+
+```{pyodide}
+raw.plot()
+```
