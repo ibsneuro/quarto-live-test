@@ -48,6 +48,8 @@ We've seen the `print()` function for printing out strings, but you can also use
 print(raw)
 ```
 
+This shows us the length of our recording in seconds and the number of channels (electrodes).
+
 Next, we can plot the raw data to inspect them.
 Here, time is shown along the x-axis and indiviudal electrodes are shown along the y-axis.
 In other settings, this would open up as an interactive window for you to scroll through, but here we can only see a static image.
@@ -57,3 +59,72 @@ Also: it looks pretty messy!
 ```{pyodide}
 raw.plot()
 ```
+
+
+::: {.callout-note}
+## Interpreting the raw data plot
+Since this recording is over 900 s long, we can't fit all of in into our raw data plot all at once.
+The pane along the bottom (just above where it says "Time (s)") shows the duration of the overall recording.
+The coloured lines indicate where events took place: each line marks either when a Flanker stimulus being presented or the participant's response.
+The different colours distinguish events of different types.
+
+The events are all bunched together because the stimuli were presented in blocks, between which participants took short breaks.
+These are the white spaces in between, with no stimuli or responses!
+
+Our current view of the data shows the first 10 seconds of the overall recording (note the numbers on the x-axis just below the plot).
+We can see where we are in the overall recording by way of the grey box at the very left of the overall time axis!
+:::
+
+
+### Exercise
+
+By default, the plot of our raw data starts at time point 0 (the start of the recording) and has a duration of 10 s.
+You can change these parameters by including some additional information in the parentheses of `.plot()`.
+To change the start point include `start = <start point in seconds>`, e.g. `start = 10` to start at 10 s.
+In the code cell below, try changing the start point to visualise different parts of the raw recording.
+How does this change how the data look?
+Can you find parts of the data that seem "cleaner" than others?
+Why do you think this is?
+
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_1, ex_2]
+from pathlib import Path
+from mini_mne import SimpleRaw
+
+raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+```
+
+
+```{pyodide}
+#| exercise: ex_1
+
+raw.plot(start=______)
+```
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint
+
+If you can't see much of a change, you might be making too small a change.
+Be bold! Remember, the recording is 914 s long and you could start anywhere between 0 and 914.
+
+You might also try comparing what happens if you look at a window that falls into a block of stimulus presentation as opposed to a window that falls into a break.
+
+:::
+:::
+
+
+Now that you've experimented with the start point, you can also try changing the duration.
+To do this, you need to add another parameter in the parentheses, namely `duration = <duration in s>`.
+You will need to include a comma between your start parameter and your duarion parameter; otherwise, you will get an error.
+Again, try experimenting with different values and see how this changes the look of the data.
+
+```{pyodide}
+#| exercise: ex_2
+
+raw.plot(start=______, duration=______)
+```
+
+
