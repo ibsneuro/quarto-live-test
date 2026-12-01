@@ -15,3 +15,10 @@ credit us in any resulting publications, reports, or data distributions as:
 Kappenman, E., Farrens, J., Zhang, W., Stewart, A. X., & Luck, S. J. (2020).
 ERP CORE: An Open Resource for Human Event-Related Potential Research
 [Preprint]. PsyArXiv. https://doi.org/10.31234/osf.io/4azqm
+
+Modifications:
+
+The recording has been downsampled from the original 1024 Hz to 256 Hz
+(using MNE-Python's resample, which applies an anti-aliasing low-pass
+filter) to reduce the file size for loading in the browser. All channels,
+the full recording duration, and all event annotations are unchanged.

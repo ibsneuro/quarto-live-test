@@ -7,7 +7,11 @@ format:
     toc: false
 pyodide:
   packages:
-    - random
+    # Pin mne: newer releases need matplotlib>=3.9, but Pyodide 0.28 ships 3.8
+    - mne==1.12.1
+    - mini-mne
+  resources:
+    - ../data/ERP-CORE_Subject-001_Task-Flankers_eeg.fif
 ---
 
 ```{pyodide}
