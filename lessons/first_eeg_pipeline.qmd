@@ -86,7 +86,6 @@ How does this change how the data look?
 Can you find parts of the data that seem "cleaner" than others?
 Why do you think this is?
 
-
 ```{pyodide}
 #| setup: true
 #| exercise: [ex_1, ex_2]
@@ -96,6 +95,9 @@ from mini_mne import SimpleRaw
 raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 ```
 
+::: {.panel-tabset}
+
+## Exercise
 
 ```{pyodide}
 #| exercise: ex_1
@@ -103,18 +105,26 @@ raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 raw.plot(start=______)
 ```
 
+## Hints
+
 ::: { .hint exercise="ex_1"}
 ::: { .callout-note collapse="false"}
-## Hint
-
+## Hint 1
 If you can't see much of a change, you might be making too small a change.
 Be bold! Remember, the recording is 914 s long and you could start anywhere between 0 and 914.
 
-You might also try comparing what happens if you look at a window that falls into a block of stimulus presentation as opposed to a window that falls into a break.
+:::
+:::
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Try comparing what happens if you look at a window that falls into a block of stimulus presentation as opposed to a window that falls into a break.
 
 :::
 :::
 
+:::
 
 Now that you've experimented with the start point, you can also try changing the duration.
 To do this, you need to add another parameter in the parentheses, namely `duration = <duration in s>`.
@@ -128,3 +138,45 @@ raw.plot(start=______, duration=______)
 ```
 
 
+::: {.callout-note}
+## A quick note on Python syntax
+
+Note how we've been using the `raw.plot()` to plot our data.
+This `object-name.verb` syntax is very common.
+It means we *do something* with our object (`raw` in this case) and the action in question is specified by the verb after the full stop.
+In technical terms the verb is a *method* -- we will return to this terminology soon.
+
+The `object-name.some-other-term` syntax also allows us to retrieve certain characteristics of the object.
+For example, for continuous EEG data, we might look up its duration using
+
+```{pyodide}
+raw.duration
+```
+
+
+:::
+
+
+
+## Find events of interest
+
+To find our signal of interest amidst all of the background activity ("noise"), we need to know at which points in time events of interest occurred.
+This information is typically recorded together with the EEG signal during data collection.
+As a next step, we find these events of interest for our Flanker task.
+They mark when stimuli were presented and the type of each stimulus.
+They also mark when participants responded and which button they pressed.
+
+```{pyodide}
+events, event_id = raw.get_events()
+```
+
+
+::: {.callout-note}
+## Assigning data to two variables at once
+
+
+:::
+
+
+For technical purposes, our events need to be encoded as numbers (integers).
+In this case, we have numbers from 1 to 6, corresponding to the different events of interest as shown below:
