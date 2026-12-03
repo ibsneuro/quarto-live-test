@@ -19,6 +19,8 @@ website:
         text: Getting started
       - href: lessons/first_eeg_pipeline.qmd
         text: First EEG pipeline
+      - href: lessons/object_classes.qmd
+        text: Objects in Python
 
 format:
   live-html:

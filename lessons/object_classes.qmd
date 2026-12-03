@@ -1,0 +1,234 @@
+---
+title: "Objects in Python"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+pyodide:
+  packages:
+    # Pin mne: newer releases need matplotlib>=3.9, but Pyodide 0.28 ships 3.8
+    - mne==1.12.1
+    - mini-mne
+---
+
+```{pyodide}
+#| edit: false
+#| echo: false
+from mini_mne import Student, Door
+```
+
+Recall that Python is an object-oriented programming language.
+Coding in Python thus involves an interaction of different object classes, which can be thought of as models of real-world objects or entities.
+
+Recall our example Student class and two example student objects.
+The class itself defines a blueprint for the characteristics (*attributes*) and behaviours (*methods*) of student objects.
+Specific student objects ("instances" of the class) have particular values for the different attributes.
+In other words: while it is a general property of students that they're enrolled in a particular degree program, our two example students -- Audrey and Steve -- are enrolled in different degrees; they also have different names, different year levels etc.
+
+
+## Creating Python objects
+
+To create a Python object, we use the code: `object_name = Class()`.
+Names of classes typically start with a capital letter by convention.
+We can thus define objects for Audrey and Steve as shown below.
+Note that the object class determines which information you need to specify in the parentheses in order to create a new object of that class.
+These are called *parameters* and we will return to the question of which parameters you need to specify in a moment.
+
+```{pyodide}
+audrey = Student(first_name = "Audrey",  last_name = "Smith", degree = "Bachelor of Psychology",
+                 major = "Cognitive Neuroscience", year_level = 1)
+
+print(audrey)
+
+steve = Student(first_name = "Steven", last_name = "Donoghue", degree = "Master of Education",
+                year_level = 2, gpa = 5.5, classes_enrolled = ["Neuroscience for Education"])
+
+print(steve)
+```
+
+
+### Exercise
+
+Experiment with the `audrey` and `steve` objects.
+Explore their attributes and try out their methods.
+Recall that you can use `dir()` to find a list of the attributes and methods of an object, e.g. `dir(audrey)`, and that `help()` provides further information, e.g. `help(audrey.update_gpa)`.
+
+Each time you click "Run code", `audrey` and `steve` start out exactly as defined above.
+So if you use a method to change one of their attributes, check the result in the same code cell, e.g. with `print(audrey)`.
+
+```{pyodide}
+#| setup: true
+#| exercise: ex_1
+from mini_mne import Student
+
+audrey = Student(first_name = "Audrey",  last_name = "Smith", degree = "Bachelor of Psychology",
+                 major = "Cognitive Neuroscience", year_level = 1)
+steve = Student(first_name = "Steven", last_name = "Donoghue", degree = "Master of Education",
+                year_level = 2, gpa = 5.5, classes_enrolled = ["Neuroscience for Education"])
+```
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_1
+#| caption: Explore audrey and steve
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Start with `dir(audrey)` to see what's available.
+To look up the value of an attribute, use `object_name.attribute`, e.g. `audrey.degree` or `steve.gpa`.
+
+:::
+:::
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 2
+To use a method, add parentheses after its name and put any parameters it needs inside them, e.g. `audrey.update_gpa(0.5)`.
+Some methods don't need any parameters, e.g. `steve.progress_year()`.
+Print the object afterwards to see what has changed.
+
+:::
+:::
+
+:::
+
+
+## Which parameters do I need?
+
+What if we now wanted to define a new student?
+If you don't specify any parameters (e.g. `shafali = Student()`), you'll get an error.
+The error will tell you which parameters are missing.
+Try running the code cell below to see this for yourself:
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_2, ex_3]
+from mini_mne import Student
+```
+
+```{pyodide}
+#| exercise: ex_2
+#| caption: Try it out
+shafali = Student()
+```
+
+You can get more information about the parameters needed by running `help(Student)`.
+This will produce a lot of output, but don't be intimidated by this.
+Scroll down to the "Parameters" section, which is the relevant one for now.
+The help shows you the name of each parameter, its type and a short description, e.g. `first_name: str` specifies that the first name of the student needs to be specified as a "string" (str), which means text.
+For text, you need to make sure to enclose it in quotation marks, e.g. `first_name = "Sam"`.
+For numbers (e.g. `int`, an integer / number without a decimal point, or `float`, a number with a decimal point), don't use quotation marks.
+
+
+```{pyodide}
+help(Student)
+```
+
+
+::: {.callout-tip}
+## How do I know which parameters are needed?
+
+All the parameters that don't have a default value need to be specified when instantiating a new object.
+You can see whether a parameter has a default by whether there is an `=` followed by a value; the description should also mention the default value.
+For example, `year_level` defaults to 1 if not specified, as you can see by `year_level: int = 1`.
+The parameters without a default are all grouped together at the beginning; there are three of them in this case, just as the error message says when you try to define a new Student object without any parameters.
+
+:::
+
+
+
+
+### Exercises
+
+#### Exercise 1: Create your own students
+
+Create two student objects.
+You might create one to represent yourself and one to represent a friend or you could choose to create some fictional characters (and degree programs / classes, if you like).
+Try to introduce some variation regarding the attributes of each student, i.e. have them enrolled in different degrees and taking different classes etc.
+Then, use the methods to change some of the attributes, as you did above for the `audrey` and `steve` objects.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_3
+#| caption: Create two students and change their attributes
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_3"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Remember that `first_name`, `last_name` and `degree` always need to be specified.
+Text needs quotation marks; numbers don't.
+If you want to enrol a student in several classes at once, use a list, e.g. `classes_enrolled = ["Class A", "Class B"]`.
+
+:::
+:::
+
+::: { .hint exercise="ex_3"}
+::: { .callout-note collapse="false"}
+## Hint 2
+The methods available for changing a student's attributes are `update_gpa()`, `enrol_in_class()`, `drop_class()` and `progress_year()`.
+Use `help()` to find out what each one needs, e.g. `help(Student.enrol_in_class)`.
+Print your students before and after using the methods to see what has changed.
+
+:::
+:::
+
+:::
+
+#### Exercise 2: Doors
+
+The mini-mne package also includes another example class for you to work with: `Door` (see slides for a schematic image).
+Create two door objects of your own and interact with them by changing their state (open/closed, locked/unlocked).
+
+```{pyodide}
+#| setup: true
+#| exercise: ex_4
+from mini_mne import Door
+```
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_4
+#| caption: Create two doors and change their state
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Run `help(Door)` to find out which parameters you need to create a door object and what the default values of the other parameters are.
+
+:::
+:::
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint 2
+The methods `open_close()` and `lock_unlock()` switch a door between open and closed, and between locked and unlocked.
+Check a door's state with its `closed` and `locked` attributes, e.g. `print(front_door.closed)`.
+If you get an error, read the message carefully: think about what you need to do first before you can lock a real door!
+
+:::
+:::
+
+:::
