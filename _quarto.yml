@@ -17,6 +17,8 @@ website:
         text: R Embed Demo
       - href: lessons/getting_started_test.qmd
         text: Getting started
+      - href: lessons/first_eeg_pipeline.qmd
+        text: First EEG pipeline
 
 format:
   live-html:

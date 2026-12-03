@@ -19,7 +19,10 @@ pyodide:
 #| echo: false
 from pathlib import Path 
 
+import mne
 from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
+
+mne.set_log_level("ERROR")
 
 DATA_PATH = Path("data")
 raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
@@ -32,6 +35,15 @@ At this stage, don't worry too much about the details of the code!
 You will learn more about these later.
 Simply try to follow along with what each code chunk accomplishes.
 There will also be some small exercises to allow you to test out some parameters of the code.
+
+
+::: {.callout-important}
+You will need to work through this notebook and run the code cells in the order in which they appear.
+As the code represents an EEG processing pipeline, the code cells build on one another.
+If you try to run one further down in the notebook without having run those further up, you may get an error. 
+
+:::
+
 
 
 ## Continuous data
@@ -88,11 +100,14 @@ Why do you think this is?
 
 ```{pyodide}
 #| setup: true
-#| exercise: [ex_1, ex_2]
+#| exercise: [ex_1, ex_2, ex_4, ex_5, ex_6]
 from pathlib import Path
-from mini_mne import SimpleRaw
+from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
 
 raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+events, event_id = raw.get_events()
+epochs = SimpleEpoch(raw, events, event_id, baseline=(-0.2,0))
+evokeds = epochs.average()
 ```
 
 ::: {.panel-tabset}
@@ -157,7 +172,6 @@ raw.duration
 :::
 
 
-
 ## Find events of interest
 
 To find our signal of interest amidst all of the background activity ("noise"), we need to know at which points in time events of interest occurred.
@@ -170,13 +184,223 @@ They also mark when participants responded and which button they pressed.
 events, event_id = raw.get_events()
 ```
 
+**Did anything just happen?** 🤔 
+
+You might think nothing happened when you just ran the code above.
+However, while there was no output, we did just extract the events in our data.
+When assigning variables, there may not be any over output, so we need to inspect the data assigned to our variables afterwards to check that everything worked as expected. 
+
+Let's print out `event_id` to see what it contains:
+
+```{pyodide}
+print(event_id)
+```
+
+For technical purposes, our events need to be encoded as numbers (integers).
+The output of our code above shows us how these correspond to our event types of interest.
+For example, a left button press (**response/left**) is represented by the number **1**.
+In this way, we can see which event types the numbers 1 to 6 correspond to.
+(*Please just ignore the `np.str_`! It provides unnecessary extra information which I will remove before the course goes live.*)
+
+
 
 ::: {.callout-note}
 ## Assigning data to two variables at once
 
+You might have wondered about the syntax `events, event_id = raw.get_events()`.
+This is just another way of assigning data to variables.
+
+We can actually undertake multiple variable assignments at once!
+
+```{pyodide}
+#| exercise: ex_3
+x, y = 2, 4
+print(______) # Try printing x and y to verify the values assigned to them
+```
+
+
+Now recall that we can assign the result of an operation like addition to a variable, as in `my_updated_result = my_race_result + 1`.
+Here, we're doing the same thing with the result of `raw.get_events()`, which retrieves the events of interest from our raw data as mentioned above.
+However, this operation in fact produces two results rather than one, the correspondence between event names and their numbers as we saw above (`event_id`), and information about the timing of when these events occurred (`events`).
+We won't worry about this second object for now, as it's a bit more complicated.
+All you need to know is that we can use multiple assignment of variables as in our simple example with `x` and `y` above when you have a function or a method that returns two results.
 
 :::
 
+## Epoching: segment the data around events of interest
 
-For technical purposes, our events need to be encoded as numbers (integers).
-In this case, we have numbers from 1 to 6, corresponding to the different events of interest as shown below:
+Next, we cut our data up into segments surrounding our events of interest.
+This is called *epoching* and it's the first step towards isolating the parts of the data that interest us (the "signal") from those that don't (the "noise").
+
+To epoch our data, we need the raw data and the information about which events we're interested in and when they occurred.
+We also need to decide whether to apply baselining or not, i.e. whether to normalise our epoch data by subtracting the values from a reference (baseline) interval, typically right before critical event onset.
+Here, we use the 200 ms (0.2 s) preceding event onset, specified as beginning (-0.2) and end (0) of the baseline interval relative to event onset (which is point 0).
+
+```{pyodide}
+# Construct epochs from our raw data, event information and baseline specification and assign to variable events
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2,0))
+
+# Print information about the epochs
+print(epochs)
+```
+
+We can plot our epochs to visualise them, just like we did with our raw data.
+Note how the plot now includes vertical lines: these show the divisions between epochs.
+The numbers above the x-axis indicate the epoch numbers.
+
+```{pyodide}
+epochs.plot()
+
+```
+
+## Create an event-related potential (ERP)
+
+Finally, we create an ERP to isolate the event-related activity in our data.
+To do so, we average over our epochs:
+
+```{pyodide}
+# Construct evoked data by averaging over our epochs
+evokeds = epochs.average()
+
+# Print information about the evoked data
+print(evokeds)
+```
+
+Plot the ERP data
+
+```{pyodide}
+plot_evokeds(evokeds)
+
+```
+
+**You just ran your first EEG pipeline and created an ERP plot. Congratulations!** 🥳
+
+The plot above should look a bit more familiar, showing average voltage changes over time relative to the onset of the events in our data (event onset at time = 0).
+Note, however, that we've averaged over all of the events in our data at this point, including the Flanker stimuli **and** responses.
+This is why we only see one line: the evoked response for **all** events for this one participant.
+In a real ERP analysis, we would typically separate out the different event types of interest. 
+
+### Exercises
+
+#### Plotting multiple electrodes
+
+Without any further parameters (i.e. if nothing is specified inside the parentheses other than the evoked object), `plot_evokeds()` averages over all electrodes, creating a "global field potential" (GFP).
+To plot each electrode separately, try adding the parameter `axes ="topo"` to the copy of the code below, by inserting it into the parentheses.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_4
+
+plot_evokeds(evokeds)
+```
+
+## Hint
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint
+Did you include a comma to separate your new parameter from `evokeds`?
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_4"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_4
+#| solution: true
+plot_evokeds(evokeds, axes="topo")
+```
+
+:::
+:::
+
+:::
+
+#### Plotting selected electrodes
+
+You can see above that adding `axes=topo` plots all of the available electrodes, which makes it a bit difficult to see what is going on.
+In a next step, try only plotting a subset of electrodes by adding another parameter to `plot_evokeds()`, namely a list of the electrodes that you want to include together with the parameter `picks`.
+You'll learn more about lists soon, but for now, all you need to know is that your parameter will need to take the form `picks = ["Fz", "Cz", "Pz"]`.
+In this example, I've given you three mindline electrodes to get you started.
+You can see the names of others when you use `axes = topo` without specifying pick (as in the exercise above)
+How does changing the electrodes that you select change the ERP?
+Why do you think this is the case?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_5
+
+plot_evokeds(evokeds, ______)
+```
+
+## Hint
+
+::: { .hint exercise="ex_5"}
+::: { .callout-note collapse="false"}
+## Hint
+Did you include both `axes="topo"` and `picks = ["Fz", "Cz", "Pz"]`?
+Did you remember to separate all parameters with commas?
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_5"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_5
+#| solution: true
+plot_evokeds(evokeds, axes="topo", picks=["Fz", "Cz", "Pz"])
+```
+
+:::
+:::
+
+:::
+
+#### One more plotting variation
+
+Finally, try passing a subset of electrodes using `picks` without setting `axes = "topo"`.
+What can you see in this case?
+What do you think is happening here?
+
+*Challenge: try writing the entire line of code this time!*
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_6
+
+______
+```
+
+
+## Solution
+
+::: { .solution exercise="ex_6"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_6
+#| solution: true
+plot_evokeds(evokeds, picks=["Fz", "Cz", "Pz"])
+```
+
+:::
+:::
+
+:::
