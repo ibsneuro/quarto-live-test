@@ -25,6 +25,11 @@ from mini_mne import SimpleRaw, SimpleEpoch, SimpleEvoked, plot_evokeds
 
 mne.set_log_level("ERROR")
 
+# Workaround: quarto-live's plotting backend can't display figures that MNE
+# shows with fig.show() (e.g. raw.plot_psd()), so give it the right manager
+import matplotlib_display
+matplotlib_display.FigureCanvasWorker.manager_class = matplotlib_display.FigureManagerHTMLCanvas
+
 DATA_PATH = Path("data")
 raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 ```
@@ -38,6 +43,11 @@ import mne
 from mini_mne import SimpleRaw, SimpleEpoch, SimpleEvoked, plot_evokeds
 
 mne.set_log_level("ERROR")
+
+# Workaround: quarto-live's plotting backend can't display figures that MNE
+# shows with fig.show() (e.g. raw.plot_psd()), so give it the right manager
+import matplotlib_display
+matplotlib_display.FigureCanvasWorker.manager_class = matplotlib_display.FigureManagerHTMLCanvas
 
 raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 events, event_id = raw.get_events()
