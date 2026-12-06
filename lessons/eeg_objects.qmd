@@ -11,7 +11,7 @@ pyodide:
     - mne==1.12.1
     - mini-mne
   resources:
-    - ../data/ERP-CORE_Subject-001_Task-Flankers_eeg.
+    - ../data/ERP-CORE_Subject-001_Task-Flankers_eeg.fif
 bibliography: "../references/psych2032_data_science.bib"
 ---
 
@@ -21,7 +21,7 @@ bibliography: "../references/psych2032_data_science.bib"
 from pathlib import Path 
 
 import mne
-from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
+from mini_mne import SimpleRaw, SimpleEpoch, SimpleEvoked, plot_evokeds
 
 mne.set_log_level("ERROR")
 
@@ -31,9 +31,13 @@ raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 
 ```{pyodide}
 #| setup: true
-#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6]
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8, ex_9, ex_10, ex_11, ex_12]
 from pathlib import Path
-from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
+
+import mne
+from mini_mne import SimpleRaw, SimpleEpoch, SimpleEvoked, plot_evokeds
+
+mne.set_log_level("ERROR")
 
 raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 events, event_id = raw.get_events()
@@ -182,41 +186,541 @@ EEG recordings are digital and thus "sampled" at a particular rate given in Hert
 
 Are there any other attributes that you can see?
 What do you think they mean?
-Use the code cell below to explore, if you'd like, or move on to methods below.
+Use the code cell below to explore them.
+
+::: {.panel-tabset}
+
+## Exercise
 
 ```{pyodide}
+#| exercise: ex_4
+#| caption: Explore the remaining attributes
+
 
 ```
 
+## Hints
 
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Compare the output of `dir(raw)` with the attributes you've already looked up.
+There are two you haven't used yet: `frequency_range` and `custom_reference`.
 
-Now that you've experimented with the start point, you can also try changing the duration.
-To do this, you need to add another parameter in the parentheses, namely `duration = <duration in s>`.
-You will need to include a comma between your start parameter and your duarion parameter; otherwise, you will get an error.
-Again, try experimenting with different values and see how this changes the look of the data.
+:::
+:::
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint 2
+To find out what an attribute means, run `help(SimpleRaw)` and scroll down to the section called "Readonly properties".
+It lists each attribute with a short description.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_4"}
+::: { .callout-note collapse="false"}
 
 ```{pyodide}
-#| exercise: ex_2
-
-raw.plot(start=______, duration=______)
+#| exercise: ex_4
+#| solution: true
+print(raw.frequency_range)
+print(raw.custom_reference)
 ```
 
-
-::: {.callout-note}
-## A quick note on Python syntax
-
-Note how we've been using the `raw.plot()` to plot our data.
-This `object-name.verb` syntax is very common.
-It means we *do something* with our object (`raw` in this case) and the action in question is specified by the verb after the full stop.
-In technical terms the verb is a *method* -- we will return to this terminology soon.
-
-The `object-name.some-other-term` syntax also allows us to retrieve certain characteristics of the object.
-For example, for continuous EEG data, we might look up its duration using
-
-```{pyodide}
-raw.duration
-```
-
+:::
+:::
 
 :::
 
+
+### Exercises 2: using methods of raw objects
+
+Now let's turn to methods.
+Recall that methods are the "verbs" of an object: they allow us to *do something* with it.
+In the output of `dir(raw)`, they are the ones followed by parentheses.
+You've already used two of them: `plot()` and `get_events()`.
+
+A power spectrum shows how strongly different frequencies are represented in the EEG signal.
+Find the method that plots the power spectrum of our raw data and fill it in below.
+Which frequencies are most strongly represented?
+Can you see any peaks?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_5
+#| caption: Plot the power spectrum
+
+raw.______()
+```
+
+## Hints
+
+::: { .hint exercise="ex_5"}
+::: { .callout-note collapse="false"}
+## Hint
+The technical term for a power spectrum is "power spectral density", or PSD for short.
+Look for a method with "psd" in its name.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_5"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_5
+#| solution: true
+raw.plot_psd()
+```
+
+:::
+:::
+
+:::
+
+Next, we'll filter our data.
+Filtering removes frequencies that we're not interested in, such as slow drifts and high-frequency noise.
+In ERP research, a common choice is to keep only the frequencies between 0.1 Hz and 30 Hz.
+
+Note that `filter()` doesn't change `raw` itself.
+Instead, it creates a new, filtered Raw object, which we need to assign to a new variable.
+Fill in the blanks below to keep the frequencies between 0.1 Hz and 30 Hz.
+How does the frequency range of the filtered data compare to the original?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_6
+#| caption: Filter the data
+
+raw_filtered = raw.filter(l_freq = ______, h_freq = ______)
+
+print(raw.frequency_range)
+print(raw_filtered.frequency_range)
+```
+
+## Hints
+
+::: { .hint exercise="ex_6"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Run `help(raw.filter)` to find out what `l_freq` and `h_freq` stand for.
+
+:::
+:::
+
+::: { .hint exercise="ex_6"}
+::: { .callout-note collapse="false"}
+## Hint 2
+`l_freq` is the lowest frequency you want to keep and `h_freq` is the highest.
+Remember that numbers don't need quotation marks.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_6"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_6
+#| solution: true
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+print(raw.frequency_range)
+print(raw_filtered.frequency_range)
+```
+
+:::
+:::
+
+:::
+
+*Challenge: add a line to the code cell above to plot `raw_filtered`.
+How does it compare to the plot of the unfiltered data?*
+
+
+## Segmented data (Epoch object)
+
+As before, we extract our events of interest and use them to cut our continuous data into epochs:
+
+```{pyodide}
+events, event_id = raw.get_events()
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0))
+```
+
+This time, you will need to work out for yourself which attributes and methods to use.
+`dir()` and `help()` are your friends!
+
+### Exercises 3: exploring epoch objects
+
+How many epochs do we have, and which event types do they belong to?
+Why do you think there are more epochs for each response type than for each stimulus type?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_7
+#| caption: Find the number of epochs and the event types
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_7"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Start with `print(epochs)` and `dir(epochs)`.
+
+:::
+:::
+
+::: { .hint exercise="ex_7"}
+::: { .callout-note collapse="false"}
+## Hint 2
+`print(epochs)` already tells you the number of epochs.
+For the event types, look for an attribute whose name sounds right.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_7"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_7
+#| solution: true
+print(epochs)
+print(epochs.event_types)
+```
+
+:::
+:::
+
+:::
+
+Our epochs currently run from 0.2 s before to 1 s after each event.
+Create a new set of epochs, called `epochs_long`, that runs from 0.5 s before to 1.5 s after each event (keep the same baseline as above).
+Then check that the time range has changed.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_8
+#| caption: Change the epoch time window
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_8"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Run `help(SimpleEpoch)` to find out which parameters control the start and end of each epoch.
+Remember that times *before* the event are negative.
+
+:::
+:::
+
+::: { .hint exercise="ex_8"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Start from the code we used to create `epochs` above and add the two parameters for the start and end of the epoch, separated by commas.
+To check the result, print the attribute that tells you the time range.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_8"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_8
+#| solution: true
+epochs_long = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), tmin = -0.5, tmax = 1.5)
+print(epochs_long.time_range)
+```
+
+:::
+:::
+
+:::
+
+Not all epochs are clean: some contain large artefacts, e.g. from eye blinks or movements.
+`SimpleEpoch` can automatically remove ("reject") epochs in which the signal becomes too large.
+Use `help(SimpleEpoch)` to find the parameter that does this, and create a new set of epochs that rejects epochs exceeding 100 µV.
+How many epochs were dropped?
+Then try plotting the drop log.
+Which channels caused the most epochs to be dropped?
+
+Finally, try a threshold of 150 µV instead.
+How does this change the number of dropped epochs?
+
+::: {.callout-note collapse="true"}
+## Writing 100 µV in Python
+
+EEG data are stored in volts (V), and 1 µV is one millionth of a volt.
+So in Python, 100 µV is written as `100e-6`, which is shorthand for 100 × 10^-6^ (= 0.0001).
+
+:::
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_9
+#| caption: Reject noisy epochs
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_9"}
+::: { .callout-note collapse="false"}
+## Hint 1
+The parameter you're looking for is `reject`.
+`help(SimpleEpoch)` shows an example of what it needs to look like.
+
+:::
+:::
+
+::: { .hint exercise="ex_9"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Look through `dir()` of your new epochs object: one attribute tells you how many epochs were dropped, and one method plots the drop log.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_9"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_9
+#| solution: true
+epochs_clean = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = {"eeg": 100e-6})
+print(epochs_clean.dropped_epochs)
+epochs_clean.plot_drop_log()
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## Why are so many epochs dropped?
+
+With a threshold of 100 µV, the majority of our epochs are rejected!
+This is partly because we're working with unfiltered data: slow drifts in the signal can push the voltage over the threshold even when the brain activity itself is fine.
+You'll see in the final exercise how filtering the data first changes this.
+
+:::
+
+
+## Averaged data (Evoked object)
+
+Finally, we average over our epochs to create an ERP:
+
+```{pyodide}
+evokeds = epochs.average()
+print(evokeds)
+plot_evokeds(evokeds)
+```
+
+### Exercises 4: exploring evoked objects
+
+You know the drill by now!
+Explore the `evokeds` object.
+Which attributes and methods does it have, and what do they tell you about our ERP?
+Some questions to guide you:
+
+- What does `nave` tell you? Why does it have the value that it does?
+- What does `comment` tell you? Why does it look so complicated in this case?
+- How does the list of channels compare to that of `raw`?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_10
+#| caption: Explore the evokeds object
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_10"}
+::: { .callout-note collapse="false"}
+## Hint
+Use `dir(evokeds)` to list the attributes and methods, and `help(SimpleEvoked)` to find out what each attribute means.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_10"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_10
+#| solution: true
+print(dir(evokeds))
+print(evokeds.nave)
+print(evokeds.comment)
+print(evokeds.channel_names)
+```
+
+:::
+:::
+
+:::
+
+So far, we've averaged over **all** of our epochs, mixing together stimuli and responses.
+In a real ERP analysis, we would compute a separate ERP for each event type.
+Find out how to make `average()` do this, and plot the result.
+How do the ERPs for stimuli and responses differ?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_11
+#| caption: Compute and plot an ERP for each event type
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_11"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Run `help(epochs.average)` to see which parameter you need.
+
+:::
+:::
+
+::: { .hint exercise="ex_11"}
+::: { .callout-note collapse="false"}
+## Hint 2
+With `by_event_type = True`, `average()` returns a list of evoked objects, one per event type.
+You can pass this list straight to `plot_evokeds()`.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_11"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_11
+#| solution: true
+evokeds_by_type = epochs.average(by_event_type = True)
+plot_evokeds(evokeds_by_type)
+```
+
+:::
+:::
+
+:::
+
+
+## Putting it all together
+
+Time for the final challenge: write the whole pipeline yourself, from raw data to ERP plot!
+This time, include the extra steps you've learnt about:
+
+1. Filter the raw data to keep the frequencies between 0.1 Hz and 30 Hz.
+2. Extract the events.
+3. Create epochs with a baseline from -0.2 s to 0 s, rejecting epochs that exceed 150 µV.
+4. Compute a separate ERP for each event type.
+5. Plot the ERPs.
+
+How many epochs were dropped this time, compared with the unfiltered data?
+How do the ERPs compare with the ones you created above?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_12
+#| caption: Run the full pipeline
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_12"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Each step uses a method or class you've already worked with in this lesson: `filter()`, `get_events()`, `SimpleEpoch()`, `average()` and `plot_evokeds()`.
+Scroll back up to the exercises above if you need a reminder of how to use them.
+
+:::
+:::
+
+::: { .hint exercise="ex_12"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Each step creates a new object that you need to assign to a variable and pass on to the next step.
+Make sure you create your epochs from the *filtered* data, not from `raw`!
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_12"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_12
+#| solution: true
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+events, event_id = raw_filtered.get_events()
+epochs_clean = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = {"eeg": 150e-6})
+print(epochs_clean.dropped_epochs)
+
+evokeds_by_type = epochs_clean.average(by_event_type = True)
+plot_evokeds(evokeds_by_type)
+```
+
+:::
+:::
+
+:::
