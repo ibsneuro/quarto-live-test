@@ -8,6 +8,7 @@ format:
 pyodide:
   packages:
     - random
+bibliography: "../references/psych2032_data_science.bib"
 ---
 
 **NOTE: Work in progress to test functionality!**
@@ -35,7 +36,7 @@ Rather, it's learning to think in a particular way.
 Coding (or programming) involves breaking down a problem into a series of steps and applying these in a particular order.
 Part of the challenge is telling the computer exactly what to do: computers don't understand language in the same way as humans do, so we need to get used to how to tell them what we want them to do.
 
-Consider the following example (adapted from @gruppetta2024): You and your partner (or friend) are about to head out for hike. They ask you: "Can you get our lunch ready, please." 
+Consider the following example [adapted from @gruppetta2024]: You and your partner (or friend) are about to head out for hike. They ask you: "Can you get our lunch ready, please." 
 You might then make and pack some sandwiches, for example, or other snacks for you both to eat on the way. 
 If, instead, they say, "Can you get the dog ready", it would mean something different, like getting the dog's lead.
 ("Can you get the children ready", would mean something different again!)
