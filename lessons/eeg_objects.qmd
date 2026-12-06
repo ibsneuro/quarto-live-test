@@ -1,0 +1,222 @@
+---
+title: "Exploring EEG objects"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+pyodide:
+  packages:
+    # Pin mne: newer releases need matplotlib>=3.9, but Pyodide 0.28 ships 3.8
+    - mne==1.12.1
+    - mini-mne
+  resources:
+    - ../data/ERP-CORE_Subject-001_Task-Flankers_eeg.
+bibliography: "../references/psych2032_data_science.bib"
+---
+
+```{pyodide}
+#| edit: false
+#| echo: false
+from pathlib import Path 
+
+import mne
+from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
+
+mne.set_log_level("ERROR")
+
+DATA_PATH = Path("data")
+raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6]
+from pathlib import Path
+from mini_mne import SimpleRaw, SimpleEpoch, plot_evokeds
+
+raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+events, event_id = raw.get_events()
+epochs = SimpleEpoch(raw, events, event_id, baseline=(-0.2,0))
+evokeds = epochs.average()
+```
+
+
+Previously, you ran a basic EEG pipeline: Raw (continuous) -> Epoch -> Evoked data.
+However, we didn't take much time to examine the different data types along the way.
+Now that you've learnt a bit more about objects in Python, you will use your knowledge to explore our three object types more closely.
+
+::: {.callout-important}
+As before, you will need to work through this notebook and run the code cells in the order in which they appear.
+As the code represents an EEG processing pipeline, the code cells build on one another.
+If you try to run one further down in the notebook without having run those further up, you may get an error. 
+
+:::
+
+## Continuous data (Raw object)
+
+Again, we have prepared a Raw object with continuous data for you, assigned to the variable `raw`.
+This is the same participant from the ERP CORE Flanker task as before.
+
+```{pyodide}
+print(raw)
+```
+
+How can we find the characteristics of `raw`?
+Recall that you can use `dir()` to print a list of attributes and methods.
+You can tell the difference because methods have parentheses:
+
+```{pyodide}
+dir(raw)
+```
+
+Use the information provided by calling `dir()` to work through the following exercises:
+
+### Exercises 1: exploring raw objects
+
+Let's start by finding the duration of the recording:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_1
+#| caption: Find the duration of the recording
+
+
+```
+
+## Solution
+
+::: { .solution exercise="ex_1"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_1
+#| solution: true
+raw.duration
+```
+
+:::
+:::
+
+:::
+
+Now find the electrodes (or channels) recorded:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_2
+#| caption: Find the electrodes (channels) recorded
+
+
+```
+
+## Solution
+
+::: { .solution exercise="ex_2"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_2
+#| solution: true
+raw.channel_names
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## Can you remember what the channel names mean?
+
+You've seen previously (in PSYC3045) that the channel (or electrode) names map to particular scalp locations.
+By looking at the `channel_names` attribute, we can determine which electrodes were recorded from.
+Here is a reminder of electrode positions:
+
+![EEG channel (electrode) locations [from @bornkessel-schlesewsky2009]](images/electrode_config.png)
+
+
+:::
+
+Finally, find the sampling frequency. Do you recall what the sampling frequency represents?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_3
+#| caption: What's the sampling frequency?
+
+
+```
+
+## Solution
+
+::: { .solution exercise="ex_3"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_3
+#| solution: true
+raw.sampling_frequency
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## What's the sampling frequency?
+
+EEG recordings are digital and thus "sampled" at a particular rate given in Hertz (Hz) = times per second. A sampling rate of 256 means, for example, that we have 256 data points per second (= a sample every 0.00390625 seconds or about once every 4 milliseconds, where a millisecond is 1 second / 1000).
+
+:::
+
+Are there any other attributes that you can see?
+What do you think they mean?
+Use the code cell below to explore, if you'd like, or move on to methods below.
+
+```{pyodide}
+
+```
+
+
+
+Now that you've experimented with the start point, you can also try changing the duration.
+To do this, you need to add another parameter in the parentheses, namely `duration = <duration in s>`.
+You will need to include a comma between your start parameter and your duarion parameter; otherwise, you will get an error.
+Again, try experimenting with different values and see how this changes the look of the data.
+
+```{pyodide}
+#| exercise: ex_2
+
+raw.plot(start=______, duration=______)
+```
+
+
+::: {.callout-note}
+## A quick note on Python syntax
+
+Note how we've been using the `raw.plot()` to plot our data.
+This `object-name.verb` syntax is very common.
+It means we *do something* with our object (`raw` in this case) and the action in question is specified by the verb after the full stop.
+In technical terms the verb is a *method* -- we will return to this terminology soon.
+
+The `object-name.some-other-term` syntax also allows us to retrieve certain characteristics of the object.
+For example, for continuous EEG data, we might look up its duration using
+
+```{pyodide}
+raw.duration
+```
+
+
+:::
+
