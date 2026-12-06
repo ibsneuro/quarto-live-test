@@ -31,7 +31,7 @@ raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 
 ```{pyodide}
 #| setup: true
-#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8, ex_9, ex_10, ex_11, ex_12]
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8, ex_9, ex_10, ex_11]
 from pathlib import Path
 
 import mne
@@ -249,6 +249,9 @@ Find the method that plots the power spectrum of our raw data and fill it in bel
 Which frequencies are most strongly represented?
 Can you see any peaks?
 
+<!-- TODO: remove tmax = 400 from ex_5 (exercise and solution) once the mini-mne plot_psd() fix is released -->
+To keep the calculation small enough to run in your browser, we only use the first 400 seconds of the recording here (`tmax = 400`).
+
 ::: {.panel-tabset}
 
 ## Exercise
@@ -257,7 +260,7 @@ Can you see any peaks?
 #| exercise: ex_5
 #| caption: Plot the power spectrum
 
-raw.______()
+raw.______(tmax = 400)
 ```
 
 ## Hints
@@ -279,7 +282,7 @@ Look for a method with "psd" in its name.
 ```{pyodide}
 #| exercise: ex_5
 #| solution: true
-raw.plot_psd()
+raw.plot_psd(tmax = 400)
 ```
 
 :::
@@ -539,7 +542,7 @@ epochs_clean.plot_drop_log()
 
 With a threshold of 100 µV, the majority of our epochs are rejected!
 This is partly because we're working with unfiltered data: slow drifts in the signal can push the voltage over the threshold even when the brain activity itself is fine.
-You'll see in the final exercise how filtering the data first changes this.
+We'll look at how filtering the data first changes this next week.
 
 :::
 
@@ -649,74 +652,6 @@ You can pass this list straight to `plot_evokeds()`.
 #| exercise: ex_11
 #| solution: true
 evokeds_by_type = epochs.average(by_event_type = True)
-plot_evokeds(evokeds_by_type)
-```
-
-:::
-:::
-
-:::
-
-
-## Putting it all together
-
-Time for the final challenge: write the whole pipeline yourself, from raw data to ERP plot!
-This time, include the extra steps you've learnt about:
-
-1. Filter the raw data to keep the frequencies between 0.1 Hz and 30 Hz.
-2. Extract the events.
-3. Create epochs with a baseline from -0.2 s to 0 s, rejecting epochs that exceed 150 µV.
-4. Compute a separate ERP for each event type.
-5. Plot the ERPs.
-
-How many epochs were dropped this time, compared with the unfiltered data?
-How do the ERPs compare with the ones you created above?
-
-::: {.panel-tabset}
-
-## Exercise
-
-```{pyodide}
-#| exercise: ex_12
-#| caption: Run the full pipeline
-
-
-```
-
-## Hints
-
-::: { .hint exercise="ex_12"}
-::: { .callout-note collapse="false"}
-## Hint 1
-Each step uses a method or class you've already worked with in this lesson: `filter()`, `get_events()`, `SimpleEpoch()`, `average()` and `plot_evokeds()`.
-Scroll back up to the exercises above if you need a reminder of how to use them.
-
-:::
-:::
-
-::: { .hint exercise="ex_12"}
-::: { .callout-note collapse="false"}
-## Hint 2
-Each step creates a new object that you need to assign to a variable and pass on to the next step.
-Make sure you create your epochs from the *filtered* data, not from `raw`!
-
-:::
-:::
-
-## Solution
-
-::: { .solution exercise="ex_12"}
-::: { .callout-note collapse="false"}
-
-```{pyodide}
-#| exercise: ex_12
-#| solution: true
-raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
-events, event_id = raw_filtered.get_events()
-epochs_clean = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = {"eeg": 150e-6})
-print(epochs_clean.dropped_epochs)
-
-evokeds_by_type = epochs_clean.average(by_event_type = True)
 plot_evokeds(evokeds_by_type)
 ```
 
