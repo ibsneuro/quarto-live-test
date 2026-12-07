@@ -1,0 +1,862 @@
+---
+title: "Python lists and dictionaries"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+---
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8]
+fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: ex_9
+ages = [24, 67, 32, 40, 18]
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_10, ex_11]
+baseline = (-0.2, 0)
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_12, ex_13, ex_14, ex_15]
+ages = {
+    "Alice": 28,
+    "Bilal": 34,
+    "Chen": 45,
+    "Diya": 22
+}
+```
+
+In this lesson, you will practise creating and working with two important types of Python objects: *lists* and *dictionaries*.
+You will start by recreating the examples from the slides and then move on to creating your own lists and dictionaries.
+
+::: {.callout-important}
+Each time you click "Run code" in an exercise, the variables start out exactly as defined in the text above the exercise.
+So if you change a list or a dictionary, check the result in the same code cell, e.g. with `print()`.
+
+:::
+
+
+## Python lists
+
+A list is an ordered collection of objects.
+These objects can be of any type (e.g. text or numbers), and a list can be as long as you like.
+You can access the elements of a list via their position in the list (their *index*) using square brackets, e.g. `fruits[0]`.
+Note that the index of the first element is zero rather than one in Python; this is known as "zero-indexing".
+
+Lists are defined using square brackets, with the elements separated by commas:
+
+```{pyodide}
+fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+print(fruits)
+```
+
+| Index | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| **Element** | `"apple"` | `"banana"` | `"cherry"` | `"date"` | `"elderberry"` |
+
+
+### Exercises 1: accessing list elements
+
+Let's start by accessing the first element of `fruits`:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_1
+#| caption: Access the first fruit
+fruits[______]
+```
+
+## Hints
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint
+Remember that Python uses zero-indexing: the first element has the index 0, not 1.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_1"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_1
+#| solution: true
+fruits[0]
+```
+
+:::
+:::
+
+:::
+
+Now access `"cherry"`.
+This time, write the whole line of code yourself.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_2
+#| caption: Access "cherry"
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_2"}
+::: { .callout-note collapse="false"}
+## Hint
+`"cherry"` is the third element of the list.
+Which index does the third element have when the first one has the index 0?
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_2"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_2
+#| solution: true
+fruits[2]
+```
+
+:::
+:::
+
+:::
+
+You can also count from the end of a list, using *negative indexing*.
+The last element has the index -1, the second to last has the index -2, and so on.
+Use negative indexing to access the last element of `fruits`:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_3
+#| caption: Access the last fruit
+fruits[______]
+```
+
+## Solution
+
+::: { .solution exercise="ex_3"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_3
+#| solution: true
+fruits[-1]
+```
+
+:::
+:::
+
+:::
+
+To access several elements that follow one another, use *slicing*: give the index of the first element you want and the index of the element *after* the last one you want, separated by a colon.
+The second index is "non-inclusive", meaning that the element with this index isn't included.
+Use slicing to access `"banana"` and `"cherry"`:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_4
+#| caption: Access "banana" and "cherry"
+fruits[______:______]
+```
+
+## Hints
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint
+`"banana"` has the index 1 and `"cherry"` has the index 2.
+Because the second index is non-inclusive, it needs to be one higher than the index of the last element you want.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_4"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_4
+#| solution: true
+fruits[1:3]
+```
+
+:::
+:::
+
+:::
+
+Now write a slice yourself to access the last three fruits: `"cherry"`, `"date"` and `"elderberry"`.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_5
+#| caption: Access the last three fruits
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_5"}
+::: { .callout-note collapse="false"}
+## Hint
+`"elderberry"` has the index 4, so the second index of your slice needs to be 5.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_5"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_5
+#| solution: true
+fruits[2:5]
+```
+
+:::
+:::
+
+:::
+
+
+### Exercises 2: changing lists
+
+Lists can be changed (they are *mutable*): you can add, delete and swap out elements.
+To add an element to the end of a list, use the list's `append()` method.
+Add `"kiwi"` to `fruits`:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_6
+#| caption: Add "kiwi" to the list
+fruits.______("kiwi")
+print(fruits)
+```
+
+## Solution
+
+::: { .solution exercise="ex_6"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_6
+#| solution: true
+fruits.append("kiwi")
+print(fruits)
+```
+
+:::
+:::
+
+:::
+
+To delete an element, use `del` followed by the element you want to delete, e.g. `del fruits[1]` deletes `"banana"`.
+Delete the first element of `fruits`:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_7
+#| caption: Delete the first fruit
+del ______
+print(fruits)
+```
+
+## Solution
+
+::: { .solution exercise="ex_7"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_7
+#| solution: true
+del fruits[0]
+print(fruits)
+```
+
+:::
+:::
+
+:::
+
+To swap out an element, assign a new value to it using its index, e.g. `fruits[1] = "blackberry"` replaces `"banana"` with `"blackberry"`.
+Replace the last element of `fruits` with `"blueberry"` and print the result:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_8
+#| caption: Replace the last fruit with "blueberry"
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_8"}
+::: { .callout-note collapse="false"}
+## Hint 1
+You can use negative indexing to refer to the last element.
+
+:::
+:::
+
+::: { .hint exercise="ex_8"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Don't forget the quotation marks around `"blueberry"`.
+Print the list afterwards to check that it worked.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_8"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_8
+#| solution: true
+fruits[-1] = "blueberry"
+print(fruits)
+```
+
+:::
+:::
+
+:::
+
+
+### Lists of numbers
+
+So far, our list has contained text objects.
+Recall that the technical term for these is *strings*.
+Python lists can contain any type of object, so we could also have a list of numbers, say to represent the ages of a group of people:
+
+```{pyodide}
+ages = [24, 67, 32, 40, 18]
+```
+
+We can access the elements of the list to do arithmetic with them, just like we could with a variable.
+Add 2 to the age of the third person in the list:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_9
+#| caption: Add 2 to the third age
+ages[______] + 2
+```
+
+## Solution
+
+::: { .solution exercise="ex_9"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_9
+#| solution: true
+ages[2] + 2
+```
+
+:::
+:::
+
+:::
+
+
+### Sidebar: Python tuples
+
+*Tuples* are similar to lists.
+However, in contrast to lists, tuples are *immutable*, meaning that they can't be changed once they've been created.
+Tuples are created using round brackets.
+You've already seen a tuple in our first EEG pipeline, where we used one to specify the baseline interval:
+
+```{pyodide}
+baseline = (-0.2, 0)
+```
+
+Tuples allow for indexing just like lists.
+Access the start of the baseline interval:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_10
+#| caption: Access the start of the baseline interval
+baseline[______]
+```
+
+## Solution
+
+::: { .solution exercise="ex_10"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_10
+#| solution: true
+baseline[0]
+```
+
+:::
+:::
+
+:::
+
+What happens if you try to change a tuple?
+Run the code cell below to find out:
+
+```{pyodide}
+#| exercise: ex_11
+#| caption: Try it out
+baseline[0] = -0.1
+```
+
+The error message tells you that tuples don't support assigning new values to their elements ("item assignment").
+This is what it means for tuples to be immutable.
+
+
+## Python dictionaries
+
+A dictionary (or "dict") stores *key–value pairs*.
+Like lists, dictionaries are mutable (they can be changed).
+Unlike lists, they let you access values via their keys rather than their position (index).
+
+To create a dictionary, use curly brackets containing pairs of `key: value`, separated by commas.
+You could define the whole dictionary on one line, but giving each key–value pair its own line makes it easier to read:
+
+```{pyodide}
+ages = {
+    "Alice": 28,
+    "Bilal": 34,
+    "Chen": 45,
+    "Diya": 22
+}
+print(ages)
+```
+
+Here, the keys are names and the values are the ages of the people with those names.
+
+
+### Exercises 3: working with dictionaries
+
+To access a value in a dictionary, use square brackets with the corresponding key.
+Find out how old Chen is:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_12
+#| caption: Find Chen's age
+ages[______]
+```
+
+## Hints
+
+::: { .hint exercise="ex_12"}
+::: { .callout-note collapse="false"}
+## Hint
+The keys in this dictionary are strings, so don't forget the quotation marks.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_12"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_12
+#| solution: true
+ages["Chen"]
+```
+
+:::
+:::
+
+:::
+
+What happens if you ask for a key that isn't in the dictionary?
+Run the code cell below to find out:
+
+```{pyodide}
+#| exercise: ex_13
+#| caption: Try it out
+ages["Emma"]
+```
+
+The `KeyError` tells you that there is no key `"Emma"` in `ages`.
+If you get this error, check the spelling of the key: keys are case-sensitive, so `ages["chen"]` won't work either!
+
+To update an entry, assign a new value to its key.
+Update Alice's age to 32:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_14
+#| caption: Update Alice's age
+ages["Alice"] = ______
+print(ages)
+```
+
+## Solution
+
+::: { .solution exercise="ex_14"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_14
+#| solution: true
+ages["Alice"] = 32
+print(ages)
+```
+
+:::
+:::
+
+:::
+
+You can add a new entry using the same square bracket notation, but with a key that isn't in the dictionary yet.
+Add Richa, who is 22, to `ages` and print the result:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_15
+#| caption: Add Richa to the dictionary
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_15"}
+::: { .callout-note collapse="false"}
+## Hint
+The code looks just like updating an entry, e.g. `ages["Alice"] = 32`.
+Because `"Richa"` isn't a key in the dictionary yet, Python adds a new entry rather than changing an existing one.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_15"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_15
+#| solution: true
+ages["Richa"] = 22
+print(ages)
+```
+
+:::
+:::
+
+:::
+
+
+## Create your own lists and dictionaries
+
+Now it's your turn to create your own lists and dictionaries from scratch.
+There is no single right answer for these exercises, so the solutions only show one possible way of approaching them.
+
+#### Exercise 1: your own list
+
+Create a list with at least four elements of your choice, e.g. your favourite foods, songs or places.
+Print the list, then access:
+
+- its second element
+- its last element
+- a slice containing its first three elements
+
+Use `print()` to show each result, as only the last line of a code cell is shown automatically.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_16
+#| caption: Create a list and access its elements
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_16"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Remember the square brackets around the list and the commas between elements.
+If your elements are text, each one needs quotation marks.
+
+:::
+:::
+
+::: { .hint exercise="ex_16"}
+::: { .callout-note collapse="false"}
+## Hint 2
+To print a single element, put it inside the parentheses of `print()`, e.g. `print(fruits[0])`.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_16"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_16
+#| solution: true
+cities = ["Adelaide", "Melbourne", "Sydney", "Hobart", "Perth"]
+print(cities)
+
+print(cities[1])
+print(cities[-1])
+print(cities[0:3])
+```
+
+:::
+:::
+
+:::
+
+#### Exercise 2: change your list
+
+Now change your list: add an element, delete an element and swap out an element for a new one.
+Print the list after each change to check what has happened.
+
+Each time you run the code cell, it starts from scratch, so you'll need to create your list again first.
+You can copy the line that creates it from the exercise above.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_17
+#| caption: Add, delete and swap out list elements
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_17"}
+::: { .callout-note collapse="false"}
+## Hint
+You'll need the `append()` method, `del` and the indexing syntax to assign a new value to an element.
+Look back at Exercises 2 if you need a reminder of how they work.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_17"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_17
+#| solution: true
+cities = ["Adelaide", "Melbourne", "Sydney", "Hobart", "Perth"]
+
+cities.append("Darwin")
+print(cities)
+
+del cities[3]
+print(cities)
+
+cities[1] = "Brisbane"
+print(cities)
+```
+
+:::
+:::
+
+:::
+
+#### Exercise 3: a list of numbers
+
+Create a list of numbers, e.g. the number of hours you slept on each night of the last week or the reaction times (in milliseconds) of a participant in an experiment.
+Then use elements of your list to do some arithmetic, e.g. add up the first and last numbers, or find the difference between two of them.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_18
+#| caption: Create a list of numbers and calculate with them
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_18"}
+::: { .callout-note collapse="false"}
+## Hint
+Numbers don't need quotation marks.
+You can use list elements in a calculation just like variables, e.g. `ages[0] + ages[1]`.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_18"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_18
+#| solution: true
+reaction_times = [512, 468, 603, 489, 551]
+
+print(reaction_times[0] + reaction_times[-1])
+print(reaction_times[2] - reaction_times[1])
+```
+
+:::
+:::
+
+:::
+
+#### Exercise 4: your own dictionary
+
+Create a dictionary with at least three key–value pairs, e.g. your favourite films and the year each was released, or some of your units of study and the number of hours you spend on each per week.
+Then:
+
+- access one of the values via its key
+- update one of the values
+- add a new entry
+
+Print the dictionary at the end to check the result.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_19
+#| caption: Create a dictionary, then access, update and add entries
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_19"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Remember the curly brackets around the dictionary, the colon between each key and its value, and the commas between key–value pairs.
+
+:::
+:::
+
+::: { .hint exercise="ex_19"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Accessing, updating and adding entries all use square brackets with a key, e.g. `ages["Chen"]` and `ages["Richa"] = 22`.
+Look back at Exercises 3 if you need a reminder.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_19"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_19
+#| solution: true
+study_hours = {
+    "PSYC2032": 6,
+    "PSYC2040": 5,
+    "BIOL2010": 4
+}
+
+print(study_hours["PSYC2032"])
+
+study_hours["BIOL2010"] = 7
+study_hours["STAT2001"] = 3
+print(study_hours)
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note}
+## You've seen these before!
+
+You've already come across lists, tuples and dictionaries in our first EEG pipeline:
+
+- `picks = ["Fz", "Cz", "Pz"]` was a **list** of electrode names
+- `baseline = (-0.2, 0)` was a **tuple** specifying the start and end of the baseline interval
+- `event_id` was a **dictionary**, with event types as keys and the numbers representing them as values
+
+:::
