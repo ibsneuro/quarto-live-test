@@ -483,7 +483,7 @@ print(epochs_long.time_range)
 
 Not all epochs are clean: some contain large artefacts, e.g. from eye blinks or movements.
 `SimpleEpoch` can automatically remove ("reject") epochs in which the signal becomes too large.
-Use `help(SimpleEpoch)` to find the parameter that does this, and create a new set of epochs that rejects epochs exceeding 100 µV.
+Use `help(SimpleEpoch)` to find the parameter that does this, and create a new set of epochs that rejects epochs exceeding 100 µV (µV = "microvolts").
 How many epochs were dropped?
 Then try plotting the drop log.
 Which channels caused the most epochs to be dropped?

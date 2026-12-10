@@ -1,0 +1,297 @@
+---
+title: "EEG preprocessing"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+pyodide:
+  packages:
+    # Pin mne: newer releases need matplotlib>=3.9, but Pyodide 0.28 ships 3.8
+    - mne==1.12.1
+    - mini-mne
+  resources:
+    - ../data/ERP-CORE_Subject-001_Task-Flankers_eeg.fif
+bibliography: "../references/psych2032_data_science.bib"
+---
+
+```{pyodide}
+#| edit: false
+#| echo: false
+from pathlib import Path 
+
+import mne
+from mini_mne import SimpleRaw, SimpleEpoch, SimpleEvoked, plot_evokeds
+
+mne.set_log_level("ERROR")
+
+# Workaround: quarto-live's plotting backend can't display figures that MNE
+# shows with fig.show() (e.g. raw.plot_psd()), so give it the right manager
+import matplotlib_display
+matplotlib_display.FigureCanvasWorker.manager_class = matplotlib_display.FigureManagerHTMLCanvas
+
+DATA_PATH = Path("data")
+raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8, ex_9, ex_10, ex_11]
+from pathlib import Path
+
+import mne
+from mini_mne import SimpleRaw, SimpleEpoch, SimpleEvoked, plot_evokeds
+
+mne.set_log_level("ERROR")
+
+# Workaround: quarto-live's plotting backend can't display figures that MNE
+# shows with fig.show() (e.g. raw.plot_psd()), so give it the right manager
+import matplotlib_display
+matplotlib_display.FigureCanvasWorker.manager_class = matplotlib_display.FigureManagerHTMLCanvas
+
+raw = SimpleRaw(Path("data") / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
+events, event_id = raw.get_events()
+epochs = SimpleEpoch(raw, events, event_id, baseline=(-0.2,0))
+evokeds = epochs.average()
+```
+
+
+## Quick recap: Our basic pipeline all in one
+
+When we previously worked through our basic pipeline, the steps were separated.
+You might therefore not yet have a good overview of how it all fits together.
+
+Here are all the steps put together. Note that we haven't yet seen how to read in a data file to create a raw object; we will get to this later. We assume that a raw object called `raw` is available to us.
+
+Comments (recall that these are the lines starting with a hash; they remind you of what each line of code does).
+
+
+```{pyodide}
+# Extract event timing (events) and the mapping between event IDs and their codes
+events, event_id = raw.get_events()
+
+# Create epochs from the raw object, event information and baseline
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0))
+
+# Average over epochs 
+evokeds = epochs.average()
+
+# Plot ERP
+plot_evokeds(evokeds)
+
+```
+
+## First things first: a more informative ERP plot
+
+Before we start examining data quality (our main focus today), let us return briefly to the ERP plot that we produced via our basic pipeline.
+We started by averaging over all events, which is not particularly informative: these include congruent and incongruent flanker trials and both stimulus- and response-locked ERPs!
+You then explored how to set `by_event_type = True` when averaging over epochs: this yields one average per event type, which is a bit too fine-grained (since we're not really interested in whether the target was left or right, for example) 
+
+What if we wanted to reproduce the plot from week 1 in which we compared congruent and incongruent flanker stimuli?
+
+To compare congruent and incongruent flanker trials, we need to:
+
+1. separate the stimulus-related epochs from the response-related epochs
+2. separate the different types of stimulus-related epochs
+3. average the different epoch types of interest and plot
+
+
+### Selecting event types
+
+Recall what our event types look like:
+
+```{pyodide}
+print(epochs)
+
+```
+
+In fact, the hierarchically structured event IDs, e.g. `stimulus/compatible/target_left`, `response/left`, make it easy to create subsets of epochs.
+We can just leave out further details! `epochs["stimulus/compatible"]` selects both compatible stimuli with left targets (`stimulus/compatible/target_left`) and those with right targets (`stimulus/compatible/target_right`). 
+
+```{pyodide}
+# create a subset of epochs, keeping only the compatible stimulus events
+epochs_stim_compatible = epochs['stimulus/compatible'] 
+
+# create a subset of epochs, keeping only the incompatible stimulus events
+epochs_stim_incompatible = epochs['stimulus/incompatible']
+
+# print information for both types of epochs
+print(epochs_stim_compatible)
+print(epochs_stim_incompatible)
+
+```
+
+### Averaging by event types
+
+Now we can average over both epoch types, to create two evoked objects (i.e. an ERP for each stimulus type):
+
+```{pyodide}
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+```
+
+### Combine evoked objects in a list
+
+Next, we combine both of our evoked objects into a list:
+
+```{pyodide}
+
+stim_related_erps = [evokeds_stim_compatible, evokeds_stim_incompatible]
+
+print(stim_related_erps)
+
+```
+
+### Plot by event type
+
+Finally, we plot the two conditions separately by passing the list `stim_related_erps` to `plot_evokeds()`:
+
+```{pyodide}
+
+plot_evokeds(stim_related_erps)
+
+```
+
+- While the data are unsurprisingly quite noisy, since we're only looking at one participant and haven't done any cleaning yet, we can nevertheless see that, relative to the compatible condition, the incompatible condition shows a negativity between 300 and 400 ms post-stimulus onset followed by a positivity between 400 and 600 ms post-stimulus onset.
+- This is an N2-P3 response, which is expected for incompatible versus compatible trials in a Flanker task [e.g. @groom2015]!
+- Notice that the legend of the figure isn't particularly clear at this point: it lists the conditions that were combined to create each of our evoked objects.
+- This information is taken from the `comment` attribute of the evoked objects.
+- We'll see how to make the legend more informative a bit later.
+
+```{pyodide}
+print(stim_related_erps[0].comment)
+```
+
+Note the syntax here. We access the first evoked object by getting the first element from the list `stim_related_erps[0]`. This also gives us access to all of its attributes and methods, such as the `.comment` attribute: `stim_related_erps[0].comment`. We wrap everything in `print()` to ensure that we see some output, even when the code is part of a script.
+
+
+## Rejecting noisy epochs
+
+Previously, you explored adding an exclusion criterion to the epoching step, e.g. to reject epochs with peak-to-peak voltage fluctuations exceeding 150 µV (`reject = {"eeg": 150e-6}`).
+
+Add this to our pipeline:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_1
+#| caption: Add rejection criterion and plot drop log
+
+# Extract event timing (events) and the mapping between event IDs and their codes
+events, event_id = raw.get_events()
+
+# Create epochs from the raw object, event information and baseline
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = ______)
+
+# Plot drop log
+epochs.______
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 1
+If you're stuck on what to include as a rejection criterion, look at the text above the exercise.
+:::
+:::
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 2
+If you need a reminder on how to plot the dropped epochs, try running `dir(epochs)` and look for the method that looks most relevant!
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_1"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_1
+#| solution: true
+
+# Extract event timing (events) and the mapping between event IDs and their codes
+events, event_id = raw.get_events()
+
+# Create epochs from the raw object, event information and baseline
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = {"eeg": 150e-6})
+
+# Plot drop log
+epochs.plot_drop_log()
+
+```
+
+:::
+:::
+
+:::
+
+
+::: {.callout-note}
+## Rejection criteria
+
+You might have noticed that the rejection criterion is specified via a dictionary! 
+It states that, for EEG electrodes, we have a peak-to-peak rejection criterion of 150 µV.
+
+```{pyodide}
+type({"eeg": 150e-6})
+```
+
+If you suspected that we might be able to add further entries with additional rejection criteria, you were right!
+Typically, we might have one criterion for EEG and one for EOG (eye) electrodes, because the muscle potentials corresponding to eye movements have larger amplitudes than the brain activity measured by the EEG:
+
+```{pyodide}
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+```
+
+Now we have assigned our rejection dictionary to REJECT.
+This is in all caps because it is a *constant*, a value that doesn't change across the course of our pipeline.
+Defining constants in all caps is a convention in Python.
+
+:::
+
+Let's see what happens when we include our new rejection criteria as part of our pipeline.
+Note that we include constants at the top by convention.
+This means that we have them all in one place and can change them there if needed.
+
+```{pyodide}
+# Specify constants at the beginning
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+# Extract event timing (events) and the mapping between event IDs and their codes
+events, event_id = raw.get_events()
+
+# Create epochs from the raw object, event information and baseline
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+# Plot drop log
+evokeds = epochs.plot_drop_log()
+
+```
+
+::: {.panel-tabset}
+
+## Exercise
+
+Adding the EOG rejection criterion doesn't change the number of dropped epochs.
+Can you think of possible reasons for this?
+
+## Solution
+
+Many of the EEG rejections affect the frontal and prefrontal electrodes (e.g. F8, F7, FP1, FP2 ...).
+Due to their position, these electrodes also pick up on some EOG activity.
+Thus, many epochs with eye blinks or other eye movements will already have been rejected based on these frontal electrodes.
+This is a crucial thing to keep in mind with scalp-recorded EEG: neighbouring electrodes pick up on overlapping activity!
+
+:::
+
