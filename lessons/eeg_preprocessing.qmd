@@ -36,7 +36,7 @@ raw = SimpleRaw(DATA_PATH / "ERP-CORE_Subject-001_Task-Flankers_eeg.fif")
 
 ```{pyodide}
 #| setup: true
-#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8, ex_9, ex_10, ex_11]
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8, ex_9, ex_10, ex_11, ex_12]
 from pathlib import Path
 
 import mne
@@ -275,7 +275,7 @@ events, event_id = raw.get_events()
 epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = REJECT)
 
 # Plot drop log
-evokeds = epochs.plot_drop_log()
+epochs.plot_drop_log()
 
 ```
 
@@ -295,3 +295,911 @@ This is a crucial thing to keep in mind with scalp-recorded EEG: neighbouring el
 
 :::
 
+
+## A more informative legend
+
+Earlier, we noticed that the legend of our ERP plot wasn't particularly clear: it listed all of the event types that were combined to create each evoked object.
+Now that you know about dictionaries, we can fix this!
+As well as a list, `plot_evokeds()` also accepts a dictionary, in which the keys are the labels you want to see in the legend and the values are the evoked objects.
+
+We'll also look at how many epochs went into each average, using the `nave` attribute of our evoked objects (which stands for *number averaged*).
+Each condition originally had 200 trials.
+
+Fill in the dictionary below so that the legend shows "compatible" and "incompatible":
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_2
+#| caption: Label the conditions in the legend
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+events, event_id = raw.get_events()
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+# Print the number of epochs averaged for each condition
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+# Combine the evoked objects in a dictionary, with condition names as keys
+stim_related_erps = {"compatible": ______,
+                     "incompatible": ______}
+
+plot_evokeds(stim_related_erps)
+```
+
+## Hints
+
+::: { .hint exercise="ex_2"}
+::: { .callout-note collapse="false"}
+## Hint
+The values of the dictionary are the two evoked objects created a few lines further up.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_2"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_2
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+events, event_id = raw.get_events()
+epochs = SimpleEpoch(raw, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+# Print the number of epochs averaged for each condition
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+# Combine the evoked objects in a dictionary, with condition names as keys
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps)
+```
+
+:::
+:::
+
+:::
+
+Only about 90 of the 200 epochs remain in each condition, so our rejection criteria are discarding more than half of our data!
+Keep these numbers in mind: we'll see whether preprocessing can improve on them.
+
+
+## Preprocessing the raw data
+
+So far, the only way in which we have dealt with noise is by throwing away noisy epochs.
+As you saw in the slides, we can also improve the quality of our data *before* epoching, using two methods of our raw object:
+
+- `.filter()` applies a filter that removes frequencies below `l_freq` and above `h_freq`
+- `.re_reference()` changes the reference of the recording
+
+Both methods return a new raw object, so the original `raw` remains unchanged.
+In the rest of this lesson, you'll try out different settings for both methods to see how they affect our data and our ERPs.
+
+::: {.callout-important}
+## Each exercise starts afresh
+
+Each time you click "Run code" in an exercise, it starts out with the unprocessed `raw` object.
+So you'll need to include every step that you need (e.g. filtering) in each exercise, even if you already did that step in an exercise further up.
+
+:::
+
+When you compare different settings, change only one thing at a time.
+Otherwise, you won't know which change is responsible for the differences that you see!
+
+
+### Exercises 2: filtering
+
+Recall from the slides that a high-pass filter removes frequencies *below* a cutoff (`l_freq`) and is good for removing slow drifts, while a low-pass filter removes frequencies *above* a cutoff (`h_freq`) and is good for removing high-frequency noise.
+Specifying both gives us a band-pass filter.
+
+Apply the band-pass filter from the slides (0.1 to 30 Hz) to `raw`.
+Then compare the `frequency_range` attribute of `raw` and `raw_filtered`.
+Has it changed as you expected?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_3
+#| caption: Filter the raw data and compare frequency ranges
+raw_filtered = raw.filter(l_freq = ______, h_freq = ______)
+
+print(raw.frequency_range)
+print(raw_filtered.frequency_range)
+```
+
+## Hints
+
+::: { .hint exercise="ex_3"}
+::: { .callout-note collapse="false"}
+## Hint
+`l_freq` is the lower cutoff (for the high-pass filter) and `h_freq` is the upper cutoff (for the low-pass filter).
+Both are given in Hz and are numbers, so they don't need quotation marks.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_3"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_3
+#| solution: true
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+print(raw.frequency_range)
+print(raw_filtered.frequency_range)
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## Why does the unfiltered frequency range go up to 128 Hz?
+
+Our data have a sampling frequency of 256 Hz.
+Recall from the slides that the highest frequency that can be represented accurately is half of the sampling frequency (the Nyquist frequency): 256 / 2 = 128 Hz.
+
+:::
+
+Now let's see what the filter does to the data.
+Filter `raw` as above and plot `raw_filtered`.
+How does it differ from the plot of the unfiltered data at the top of the code cell?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_4
+#| caption: Plot the filtered raw data
+raw.plot()
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Remember that this exercise starts afresh, so you need to filter `raw` again before you can plot `raw_filtered`.
+
+:::
+:::
+
+::: { .hint exercise="ex_4"}
+::: { .callout-note collapse="false"}
+## Hint 2
+You plotted raw data with the `.plot()` method in our first EEG pipeline.
+It works in exactly the same way for filtered raw data.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_4"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_4
+#| solution: true
+raw.plot()
+
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+raw_filtered.plot()
+```
+
+:::
+:::
+
+:::
+
+A power spectrum shows the effect of filtering even more clearly.
+Plot the power spectrum of both `raw` and `raw_filtered` between 0 and 60 Hz, as in the slides.
+Where in the spectrum do the two plots differ?
+
+<!-- TODO: remove tmax = 400 from ex_5 (exercise and solution) once the mini-mne plot_psd() fix is released -->
+As before, we only use the first 400 seconds of the recording here (`tmax = 400`), to keep the calculation small enough to run in your browser.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_5
+#| caption: Compare the power spectra before and after filtering
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+raw.plot_psd(fmin = ______, fmax = ______, tmax = 400)
+raw_filtered.plot_psd(______)
+```
+
+## Solution
+
+::: { .solution exercise="ex_5"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_5
+#| solution: true
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+raw.plot_psd(fmin = 0, fmax = 60, tmax = 400)
+raw_filtered.plot_psd(fmin = 0, fmax = 60, tmax = 400)
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## What can you see?
+
+Below 30 Hz, the two spectra look very similar: the filter has left the frequencies that we're interested in largely untouched.
+Above 30 Hz, the power drops off steeply in the filtered data, because the low-pass filter has removed these frequencies.
+
+:::
+
+Now let's add filtering to our pipeline and see how it affects our ERPs.
+Fill in the blanks to filter the data from 0.1 to 30 Hz before epoching.
+Compare the plot and the number of epochs in each condition with the unfiltered version in the [legend exercise](#a-more-informative-legend) above.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_6
+#| caption: Add filtering to the pipeline
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_filtered = raw.filter(l_freq = ______, h_freq = ______)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(______, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps)
+```
+
+## Hints
+
+::: { .hint exercise="ex_6"}
+::: { .callout-note collapse="false"}
+## Hint
+Which raw object should we create our epochs from now?
+Make sure that it's the filtered one!
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_6"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_6
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps)
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## What changed?
+
+Filtering lets us keep many more epochs: about 140 per condition rather than about 90.
+Much of what our rejection criteria were picking up was high-frequency noise (e.g. from muscle activity), which the low-pass filter now removes before epoching.
+The ERPs look smoother, but the N2-P3 pattern for incompatible versus compatible trials is still clearly there.
+
+:::
+
+
+### Exercises 3: trying out different filter settings
+
+The values of 0.1 and 30 Hz are typical choices, but why not use others?
+Let's find out what happens when we change the cutoffs.
+
+We'll focus on electrode Pz, using the `picks` parameter that you know from our first EEG pipeline.
+The P3 (the positivity between about 400 and 600 ms) is typically largest at parietal electrodes like Pz.
+
+Start with the high-pass filter.
+Run the code below, then change `l_freq` to 0.5, 1 and 2 Hz in turn, keeping `h_freq` at 30.
+Keep an eye on the P3 and on the number of epochs.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_7
+#| caption: Change the high-pass cutoff (l_freq)
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+## Hints
+
+::: { .hint exercise="ex_7"}
+::: { .callout-note collapse="false"}
+## Hint
+The only thing you need to change is the number after `l_freq =`.
+Make a note of what you see for each value before trying the next one, so that you can compare them.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_7"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_7
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+# The most extreme of the suggested values
+raw_filtered = raw.filter(l_freq = 2, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## What did you find?
+
+As the high-pass cutoff goes up, the P3 shrinks: by 2 Hz, the difference between incompatible and compatible trials between 400 and 600 ms is less than half of what it was with 0.1 Hz.
+The P3 is a slow wave, so a large part of it falls into the low frequencies that a high-pass filter removes.
+At the same time, we keep a few more epochs, since slow drifts no longer push epochs over our rejection threshold.
+
+This illustrates why the slides recommend high-pass cutoffs between 0.1 and 0.3 Hz: higher cutoffs might make the data look cleaner, but they distort the ERP components that we're trying to measure [@widmann2015].
+
+:::
+
+Now try the same for the low-pass filter.
+This time, write the code yourself: copy the code from the exercise above, set `l_freq` back to 0.1 and change `h_freq` to 10 and then 5 Hz.
+How do the ERPs at Pz change?
+What happens to the number of epochs?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_8
+#| caption: Change the low-pass cutoff (h_freq)
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_8"}
+::: { .callout-note collapse="false"}
+## Hint
+Click "Copy" on the code cell above (or select the code and copy it) and paste it here.
+Then you only need to change the numbers in the line with `raw.filter()`.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_8"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_8
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+# The most extreme of the suggested values
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 5)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## What did you find?
+
+The lower the low-pass cutoff, the smoother the ERPs look, and the more epochs we keep (over 160 per condition with a 5 Hz cutoff).
+This might seem like a win, but look closely: the peaks become broader and flatter, and the N2 effect gets smaller.
+The filter removes faster changes in the signal, including some of the brain activity that we want to measure, and smears out when exactly things happen.
+
+So a very low cutoff makes our data *look* cleaner, but it does so by changing the very ERPs that we're interested in.
+A cutoff of around 30 Hz removes most high-frequency noise, while leaving the ERP components that we typically study intact.
+
+:::
+
+
+### Exercises 4: re-referencing
+
+Recall from the slides that the EEG at each electrode is measured relative to a reference electrode, and that the choice of reference determines the resulting signal.
+`.re_reference()` gives us two options for our data:
+
+- without any parameters, i.e. `raw.re_reference()`, it applies an *average reference*: the average of all EEG electrodes
+- with a list of electrode names, e.g. `raw.re_reference(ref_channels = ["P9", "P10"])`, it uses the average of these electrodes as the reference
+
+P9 and P10 are positioned close to the left and right mastoids (the bones behind the ears).
+@kappenman2021 used the average of P9 and P10 as the reference for the ERP CORE data, in lieu of an average mastoid reference.
+
+To see the effect of the reference, we need to look at individual electrodes, so we'll plot both a frontal (Fz) and a parietal (Pz) electrode.
+Add the average reference to the pipeline below.
+Notice that we re-reference *before* filtering, as in the slides.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_9
+#| caption: Apply an average reference
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_reref = raw.______
+raw_filtered = raw_reref.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Fz")
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+## Hints
+
+::: { .hint exercise="ex_9"}
+::: { .callout-note collapse="false"}
+## Hint
+Methods need parentheses, even when you don't give them any parameters.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_9"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_9
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_reref = raw.re_reference()
+raw_filtered = raw_reref.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Fz")
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## Why plot individual electrodes?
+
+Without `picks`, `plot_evokeds()` shows the global field power (GFP), which summarises how much the electrodes differ from one another at each point in time.
+Re-referencing shifts the voltage at all electrodes by the same amount at each point in time, so the differences between electrodes, and therefore the GFP, stay the same.
+To see the effect of the reference, we need to look at individual electrodes.
+
+:::
+
+Now change the pipeline to use the average of P9 and P10 as the reference instead.
+This time, you'll need to write the list of reference electrodes yourself.
+Compare the plots for Fz and Pz with those for the average reference above.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_10
+#| caption: Re-reference to the average of P9 and P10
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_reref = raw.re_reference(ref_channels = ______)
+raw_filtered = raw_reref.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Fz")
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+## Hints
+
+::: { .hint exercise="ex_10"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Recall the syntax for lists from our lesson on lists and dictionaries: square brackets with the elements separated by commas.
+
+:::
+:::
+
+::: { .hint exercise="ex_10"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Electrode names are strings, so they need quotation marks.
+They are also case-sensitive: it's `"P9"`, not `"p9"`.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_10"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_10
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_reref = raw.re_reference(ref_channels = ["P9", "P10"])
+raw_filtered = raw_reref.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Fz")
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+:::
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## What did you find?
+
+The choice of reference makes a big difference!
+With the P9/P10 reference, the ERPs at both Fz and Pz are more positive overall, and the differences between compatible and incompatible trials are larger.
+With the average reference, the ERPs at Pz are much smaller, and at Fz, the ERP for incompatible trials between 300 and 600 ms even turns from positive to negative.
+
+Neither of these is the "true" ERP: each shows the voltage relative to a different reference.
+The average reference subtracts the average of all electrodes, including the parietal electrodes, where the P3 is large and positive.
+This pushes the ERPs at all electrodes downwards, so frontal electrodes, which are far away from the P3, can end up negative.
+
+This is why we always need to know which reference was used when interpreting ERPs or comparing them with results from other studies.
+
+:::
+
+What happens if you leave out the re-referencing step altogether?
+Write the pipeline without re-referencing (but with the 0.1 to 30 Hz filter) and plot Fz and Pz again.
+Compare the plots with those for the P9/P10 reference.
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_11
+#| caption: Leave out re-referencing
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_11"}
+::: { .callout-note collapse="false"}
+## Hint 1
+Copy your code from the exercise above, then delete the line with `re_reference()`.
+
+:::
+:::
+
+::: { .hint exercise="ex_11"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Without the re-referencing step, `raw_reref` no longer exists.
+Which object do you need to filter instead?
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_11"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_11
+#| solution: true
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_filtered = raw.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = "Fz")
+plot_evokeds(stim_related_erps, picks = "Pz")
+```
+
+:::
+:::
+
+:::
+
+::: {.panel-tabset}
+
+## Question
+
+The plots without re-referencing look exactly the same as the plots with the P9/P10 reference.
+Why do you think this is?
+
+## Answer
+
+The ERP CORE data that we're using were already referenced to the average of P9 and P10.
+Re-referencing them to P9 and P10 again therefore doesn't change anything!
+
+You can also see this in the `custom_reference` attribute of `raw`, which is `True`: a reference other than the one used during recording has already been applied.
+This is a good reminder to check what has already been done to a dataset before you start preprocessing it.
+
+:::
+
+
+### Exercise 5: putting the preprocessing steps together
+
+Finally, write the complete pipeline yourself, from re-referencing to plotting.
+Choose the settings that you think are most appropriate, based on what you've found above:
+
+- the reference (average or P9/P10)
+- the high-pass and low-pass cutoffs for the filter
+
+Plot the ERPs at a few electrodes of your choice using `picks` and `axes = "topo"`, as in our first EEG pipeline, and print the number of epochs in each condition.
+Can you explain your choices?
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_12
+#| caption: Write the complete preprocessing pipeline
+
+
+```
+
+## Hints
+
+::: { .hint exercise="ex_12"}
+::: { .callout-note collapse="false"}
+## Hint 1
+The steps are, in order: define the rejection criteria, re-reference, filter, find the events, create epochs, create subsets of epochs for each condition, average, combine the evoked objects in a dictionary, and plot.
+Look back at the exercises above if you get stuck on one of them.
+
+:::
+:::
+
+::: { .hint exercise="ex_12"}
+::: { .callout-note collapse="false"}
+## Hint 2
+To plot several electrodes, pass a list of their names to `picks`, e.g. `plot_evokeds(stim_related_erps, picks = ["Fz", "Cz", "Pz"], axes = "topo")`.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_12"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_12
+#| solution: true
+# One possible solution
+REJECT = {"eeg": 150e-6,
+          "eog": 250e-6}
+
+raw_reref = raw.re_reference(ref_channels = ["P9", "P10"])
+raw_filtered = raw_reref.filter(l_freq = 0.1, h_freq = 30)
+
+events, event_id = raw_filtered.get_events()
+epochs = SimpleEpoch(raw_filtered, events, event_id, baseline = (-0.2, 0), reject = REJECT)
+
+epochs_stim_compatible = epochs["stimulus/compatible"]
+epochs_stim_incompatible = epochs["stimulus/incompatible"]
+
+evokeds_stim_compatible = epochs_stim_compatible.average()
+evokeds_stim_incompatible = epochs_stim_incompatible.average()
+
+print(evokeds_stim_compatible.nave)
+print(evokeds_stim_incompatible.nave)
+
+stim_related_erps = {"compatible": evokeds_stim_compatible,
+                     "incompatible": evokeds_stim_incompatible}
+
+plot_evokeds(stim_related_erps, picks = ["Fz", "Cz", "Pz"], axes = "topo")
+```
+
+:::
+:::
+
+:::
