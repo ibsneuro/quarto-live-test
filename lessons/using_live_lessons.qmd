@@ -13,7 +13,7 @@ This page shows you the different types of code cells and how to use them.
 
 ::: {.callout-note}
 When you first open a lesson, it may take a little while to load, as Python is being set up in your browser.
-Wait until the code cells show their output before you start.
+Wait until the dots stop flashing before you start.
 
 :::
 
