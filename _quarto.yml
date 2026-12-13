@@ -18,12 +18,26 @@ website:
         text: Python Embed Demo
       - href: lessons/r-lesson.qmd
         text: R Embed Demo
+      - href: lessons/using_live_lessons.qmd
+        text: Using the lessons
       - href: lessons/getting_started_test.qmd
         text: Getting started
       - href: lessons/first_eeg_pipeline.qmd
         text: First EEG pipeline
       - href: lessons/object_classes.qmd
         text: Objects in Python
+      - href: lessons/eeg_objects.qmd
+        text: EEG objects
+      - href: lessons/lists_dicts.qmd
+        text: Lists and dicts
+      - href: lessons/eeg_preprocessing.qmd
+        text: EEG preprocessing
+      - href: lessons/nested_containers.qmd
+        text: Nested containers
+      - href: lessons/functions.qmd
+        text: Functions
+      - href: lessons/tabular_data.qmd
+        text: Tabular data
 
 format:
   live-html:

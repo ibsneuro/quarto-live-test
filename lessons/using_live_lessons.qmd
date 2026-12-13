@@ -1,0 +1,117 @@
+---
+title: "How to use the interactive lessons"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+---
+
+Throughout this course, you will work through interactive lessons like this one.
+They combine text with code cells in which you can run Python code directly in your web browser: you don't need to install anything.
+This page shows you the different types of code cells and how to use them.
+
+::: {.callout-note}
+When you first open a lesson, it may take a little while to load, as Python is being set up in your browser.
+Wait until the code cells show their output before you start.
+
+:::
+
+
+## Code cells
+
+Code cells contain Python code.
+When the page loads, they run automatically and show their output below the code.
+For example, Python can work like a calculator:
+
+```{pyodide}
+2 + 3
+```
+
+You can edit the code in any code cell.
+Try changing the numbers or using a different operation (e.g. `-` for subtraction, `*` for multiplication or `/` for division), then click "Run Code" to see the new result.
+
+We can also assign numbers to *variables*, i.e. names that we can use to refer to them later:
+
+```{pyodide}
+apples = 4
+pears = 6
+
+print(apples)
+```
+
+Code cells like these share their variables with one another.
+Once you've run the cell above, you could use `apples` and `pears` in any other code cell on the page.
+This is why it's important to run code cells in the order in which they appear: a code cell further down may depend on a variable that was created further up.
+
+
+## Exercises
+
+Exercises are code cells in which you write some of the code yourself.
+Each exercise has a short instruction in its header.
+The blanks (`______`) show you where to add your code: replace them with your answer before running the code, otherwise you will get an error.
+
+Exercises have a few extra features:
+
+- **Start Over** resets the exercise to its original code, in case you want to undo your changes.
+- **Hints** tab: click "Show Hint" to see a hint. If there is more than one hint, click "Next Hint" to see the next one.
+- **Solution** tab: click "Show Solution" to see the solution. Try the exercise yourself first!
+
+Each exercise starts afresh when you run it: it can't see the variables from the code cells above.
+This is why the exercise below creates `apples` and `pears` again.
+
+Create a new variable `fruit` by adding `apples` and `pears`:
+
+::: {.panel-tabset}
+
+## Exercise
+
+```{pyodide}
+#| exercise: ex_1
+#| caption: Add apples and pears
+apples = 4
+pears = 6
+
+fruit = ______
+print(fruit)
+```
+
+## Hints
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 1
+You can add variables just like numbers, using `+`.
+
+:::
+:::
+
+::: { .hint exercise="ex_1"}
+::: { .callout-note collapse="false"}
+## Hint 2
+Replace the blank with the names of the two variables, with a `+` in between.
+
+:::
+:::
+
+## Solution
+
+::: { .solution exercise="ex_1"}
+::: { .callout-note collapse="false"}
+
+```{pyodide}
+#| exercise: ex_1
+#| solution: true
+apples = 4
+pears = 6
+
+fruit = apples + pears
+print(fruit)
+```
+
+:::
+:::
+
+:::
+
+Once you have the right answer, try changing the numbers assigned to `apples` and `pears` and run the code again.
