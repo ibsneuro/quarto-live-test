@@ -1,0 +1,41 @@
+---
+title: "Write your own Python functions!"
+engine: markdown
+format:
+  live-html:
+    navbar: false
+    toc: false
+---
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_1, ex_2, ex_3, ex_4, ex_5, ex_6, ex_7, ex_8]
+fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: ex_9
+ages = [24, 67, 32, 40, 18]
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_10, ex_11]
+baseline = (-0.2, 0)
+```
+
+```{pyodide}
+#| setup: true
+#| exercise: [ex_12, ex_13, ex_14, ex_15]
+ages = {
+    "Alice": 28,
+    "Bilal": 34,
+    "Chen": 45,
+    "Diya": 22
+}
+```
+
+In this lesson, you will practise writing you own Python functions
+
+**REMAINING CONTENT TO BE ADDEDD**
