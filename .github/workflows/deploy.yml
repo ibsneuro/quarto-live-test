@@ -30,8 +30,18 @@ jobs:
             quarto add r-wasm/quarto-live --no-prompt
           fi
 
+      # Slides with `jupyter: python3` execute Python code when rendered,
+      # so install the project's uv environment (pyproject.toml / uv.lock)
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
       - name: Render Quarto project
-        run: quarto render
+        run: uv run quarto render
 
       - name: Ensure .nojekyll exists in output
         run: touch _site/.nojekyll
