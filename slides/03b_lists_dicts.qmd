@@ -1,0 +1,197 @@
+---
+title: "Python lists and dictionaries"
+subtitle: "PSYC2032: Data Science"
+format: 
+    au-revealjs:
+        self-contained: true
+jupyter: python3          # only if the deck runs Python code
+# au-cover: jacaranda     # Cover B; default is grey (Cover A)
+footer: "PSYC2023 · Week 3"
+execute:
+    echo: true
+---
+
+# Python lists
+
+## What is a Python list?{.smaller}
+
+- ordered collection of (any type of) objects
+- arbitrary length, can be nested (i.e. you can have lists within lists)
+- can access via indexing with `[ ]`, e.g. `a[0]`, `a[2:4]` 
+- note that the index for the first element is zero rather than one in Python; this is known as "zero-indexing"
+- elements can be added, swapped, deleted (lists are "mutable")
+- for a useful tutorial, see <https://realpython.com/python-lists-tuples/>
+
+![Example of a Python list. The numbers indicate the index with which you can access each item.](images/python_list_fruits.svg)
+
+## Defining lists{.smaller}
+
+Define lists using the square bracket notation:
+
+```{python}
+fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+print(fruits)
+```
+
+<br>
+
+Access elements via their index (starting at 0):
+
+```{python}
+fruits[0]
+```
+
+```{python}
+fruits[2]
+```
+
+## More ways to access list elements{.smaller}
+
+Use negative indexing to access elements from the end of a list:
+
+```{python}
+fruits[-1]
+```
+<br>
+
+And "slicing" to access contiguous segments of elements (note that the second index is non-inclusive):
+
+```{python}
+fruits[1:3]
+```
+
+## More on lists{.smaller}
+
+Lists can be changed (are *mutable*), so that you can add elements:
+
+```{python}
+fruits.append("kiwi")
+print(fruits)
+```
+
+And delete elements:
+
+```{python}
+del fruits[0]
+print(fruits)
+```
+
+Or swap out elements using the indexing syntax
+
+```{python}
+fruits[-1] = "blueberry"
+print(fruits)
+```
+
+## More on lists{.smaller}
+
+- Our example list was a list of text objects.
+- Recall that the technical term for these is *strings*.
+
+<br>
+
+We could also have a list of numbers, say to represent the ages of a group of people:
+
+```{python}
+ages = [24, 67, 32, 40, 18]
+```
+
+<br>
+
+We can then access the items of the list to perform arithmetic operations on them, just like we could have done with a variable:
+
+```{python}
+ages[2] + 2
+```
+
+Python lists can contain any type of object.
+
+## Sidebar: Python tuples{.smaller}
+
+- "Tuples" are data structure similar to lists
+- In contrast to lists, tuples are *immutable*. meaning that they can't be changed once they've been created
+
+<br>
+
+Tuples are created using round brackets, e.g. in our baseline definition:
+
+```{python}
+baseline = (-0.2, 0)
+```
+
+<br>
+
+Tuples allow for indexing just like lists:
+
+```{python}
+baseline[0]
+```
+
+# Python dictionaries
+
+## What is a Python dictionary?{.smaller}
+
+::: columns
+
+::: {.column width="37%"}
+A dictionary is a data structure that stores key–value pairs.
+
+- Like lists, dictionaries:
+    - are mutable (i.e. can be changed)
+    - can be nested
+- Unlike lists, dictionaries:
+    - are unordered
+    - let you access values via keys rather than position / index
+
+:::
+
+::: {.column width="57%"}
+
+![Example of a Python dictionary. The values (ages in this case) can be accessed via the keys (names in this case) using the square-bracket notation.](images/python_dict_ages.svg){#fig-dict-python}
+
+:::
+
+:::
+
+## Creating dictionaries{.smaller}
+
+To create a dictionary (or "dict") use curly brackets containing pairs of `key: value`.
+We could define the dict on one line, as in the figure, but giving each key-value pair its own line increases readability.
+
+```{python}
+ages = {
+    "Alice": 28,
+    "Bilal": 34,
+    "Chen": 45,
+    "Diya": 22
+}
+```
+
+<br>
+
+To access a dictionary value, use square brackets with the corresponding key (don’t forget quotes).
+Keys that are not in the dictionary will lead to an error.
+
+```{python}
+ages["Chen"]
+
+```
+
+## Updating dictionary values{.smaller}
+
+Update entries by assigning a new value
+
+```{python}
+ages["Alice"] = 32
+print(ages)
+```
+
+<br>
+
+Add new entries by using the same square bracket notation:
+
+```{python}
+ages["Richa"] = 22
+print(ages)
+```
+

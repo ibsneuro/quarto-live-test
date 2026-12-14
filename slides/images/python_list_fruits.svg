@@ -1,0 +1,36 @@
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Python list schematic: fruits</title>
+  <desc>A schematic of a Python list of fruit strings, showing each item as a box with its positive index above and negative index below.</desc>
+  <rect x="10" y="10" width="880" height="330" rx="28" fill="#d6d6d6"/>
+
+  <text x="450" y="55" font-family="Courier New, monospace" font-size="20" text-anchor="middle" fill="#111">fruits = ["apple", "banana", "cherry", "date", "elderberry"]</text>
+
+  <text x="40" y="205" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="#111">[</text>
+  <text x="855" y="205" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="#111">]</text>
+
+  <text x="142" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">0</text>
+  <text x="296" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">1</text>
+  <text x="450" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">2</text>
+  <text x="604" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">3</text>
+  <text x="758" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">4</text>
+
+  <rect x="72" y="130" width="140" height="90" rx="10" fill="#2E294E"/>
+  <rect x="226" y="130" width="140" height="90" rx="10" fill="#2E294E"/>
+  <rect x="380" y="130" width="140" height="90" rx="10" fill="#2E294E"/>
+  <rect x="534" y="130" width="140" height="90" rx="10" fill="#2E294E"/>
+  <rect x="688" y="130" width="140" height="90" rx="10" fill="#2E294E"/>
+
+  <text x="142" y="182" font-family="Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'apple'</text>
+  <text x="296" y="182" font-family="Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'banana'</text>
+  <text x="450" y="182" font-family="Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'cherry'</text>
+  <text x="604" y="182" font-family="Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'date'</text>
+  <text x="758" y="182" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'elderberry'</text>
+
+  <text x="142" y="250" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#555555">-5</text>
+  <text x="296" y="250" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#555555">-4</text>
+  <text x="450" y="250" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#555555">-3</text>
+  <text x="604" y="250" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#555555">-2</text>
+  <text x="758" y="250" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#555555">-1</text>
+
+  <text x="450" y="305" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" fill="#333333">fruits[0] == "apple"      fruits[-1] == "elderberry"</text>
+</svg>

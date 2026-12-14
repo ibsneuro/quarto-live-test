@@ -1,0 +1,40 @@
+<svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Python dictionary schematic: ages</title>
+  <desc>A schematic of a Python dictionary mapping people's first names (keys) to their ages in years (values), shown as stacked key and value boxes connected by arrows to signify the mapping.</desc>
+  <rect x="10" y="10" width="580" height="420" rx="28" fill="#d6d6d6"/>
+
+  <text x="300" y="35" font-family="Courier New, monospace" font-size="15" text-anchor="middle" fill="#111">ages = {"Alice": 28, "Bilal": 34, "Chen": 45, "Diya": 22}</text>
+
+  <text x="220" y="85" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#555555">key</text>
+  <text x="410" y="85" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#555555">value</text>
+
+  <!-- row 1: Alice -->
+  <rect x="145" y="100" width="150" height="60" rx="10" fill="#2E294E"/>
+  <polygon points="295,121 330,121 330,112 365,130 330,148 330,139 295,139" fill="#111111"/>
+  <rect x="365" y="100" width="90" height="60" rx="10" fill="#EFBCD5"/>
+  <text x="220" y="135" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'Alice'</text>
+  <text x="410" y="136" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">28</text>
+
+  <!-- row 2: Bilal -->
+  <rect x="145" y="178" width="150" height="60" rx="10" fill="#2E294E"/>
+  <polygon points="295,199 330,199 330,190 365,208 330,226 330,217 295,217" fill="#111111"/>
+  <rect x="365" y="178" width="90" height="60" rx="10" fill="#EFBCD5"/>
+  <text x="220" y="213" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'Bilal'</text>
+  <text x="410" y="214" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">34</text>
+
+  <!-- row 3: Chen -->
+  <rect x="145" y="256" width="150" height="60" rx="10" fill="#2E294E"/>
+  <polygon points="295,277 330,277 330,268 365,286 330,304 330,295 295,295" fill="#111111"/>
+  <rect x="365" y="256" width="90" height="60" rx="10" fill="#EFBCD5"/>
+  <text x="220" y="291" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'Chen'</text>
+  <text x="410" y="292" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">45</text>
+
+  <!-- row 4: Diya -->
+  <rect x="145" y="334" width="150" height="60" rx="10" fill="#2E294E"/>
+  <polygon points="295,355 330,355 330,346 365,364 330,382 330,373 295,373" fill="#111111"/>
+  <rect x="365" y="334" width="90" height="60" rx="10" fill="#EFBCD5"/>
+  <text x="220" y="369" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#f2f2f2">'Diya'</text>
+  <text x="410" y="370" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">22</text>
+
+  <text x="300" y="415" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">ages["Alice"] == 28      ages["Diya"] == 22</text>
+</svg>
