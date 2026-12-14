@@ -1,0 +1,19 @@
+[project]
+name = "quarto-live-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ina Bornkessel-Schlesewsky", email = "ina.bornkessel-schlesewsky@adelaide.edu.au" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jupyter>=1.1.1",
+]
+
+[project.scripts]
+quarto-live-test = "quarto_live_test:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
